@@ -1,0 +1,109 @@
+/* =========================================================
+   SHARED SITE HEADER (design taken from shop.html)
+   Edit this file to change the header on every page.
+   Link it AFTER style.css.
+   ========================================================= */
+
+.announcement-bar {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 8px 16px;
+    background: #24170f;
+    color: #fff9ed;
+    font: 650 .78rem/1.7 "Segoe UI", Arial, Helvetica, sans-serif;
+    letter-spacing: .055em;
+    text-align: center;
+}
+
+header.site-header,
+header.site-header * { box-sizing: border-box; margin: 0; padding: 0; }
+
+header.site-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    background: #fff9ed;
+    border-bottom: 1px solid #eadfca;
+    box-shadow: 0 5px 22px rgba(36, 23, 15, .045);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+header.site-header .shop-header-inner {
+    width: min(1180px, calc(100% - 2 * clamp(18px, 4vw, 42px)));
+    min-height: 88px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+header.site-header .site-logo {
+    display: inline-flex;
+    flex-direction: column;
+    color: #24170f;
+    font: 800 1.35rem/1.2 Georgia, "Times New Roman", serif;
+    text-decoration: none;
+}
+header.site-header .site-logo > span { color: #a77a13; }
+header.site-header .site-logo small {
+    margin-top: 4px;
+    color: #75685c;
+    font: 700 .68rem/1.4 "Segoe UI", Arial, sans-serif;
+    letter-spacing: .1em;
+}
+
+header.site-header .shop-header-inner .main-nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.8vw, 25px);
+    list-style: none;
+}
+header.site-header .shop-header-inner .main-nav li a {
+    display: inline-flex;
+    padding: 11px 14px;
+    border-radius: 999px;
+    color: #2c2119;
+    font-size: .91rem;
+    font-weight: 650;
+    white-space: nowrap;
+    text-decoration: none;
+}
+header.site-header .shop-header-inner .main-nav li a:hover { background: #f8f0df; color: #a77a13; }
+header.site-header .shop-header-inner .main-nav li a[aria-current="page"] { background: #24170f; color: #d4a72c; }
+header.site-header .shop-header-inner .main-nav li a.shop-cart-link { background: #d4a72c; color: #24170f; }
+header.site-header .shop-header-inner .main-nav li a.shop-cart-link:hover { background: #f1d477; }
+
+header.site-header .shop-menu-toggle { display: none; }
+
+@media (max-width: 768px) {
+    header.site-header .shop-header-inner { min-height: 76px; padding: 10px 0; }
+
+    header.site-header .shop-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid #eadfca;
+        border-radius: 10px;
+        background: #fff;
+        color: #24170f;
+        font-size: 1.25rem;
+        cursor: pointer;
+    }
+
+    header.site-header .shop-header-inner .main-nav { display: none; width: 100%; }
+    header.site-header .shop-header-inner .main-nav.is-open { display: block; }
+    header.site-header .shop-header-inner .main-nav ul { flex-direction: column; align-items: stretch; gap: 4px; padding-bottom: 14px; }
+    header.site-header .shop-header-inner .main-nav li a { display: block; }
+}
+
+/* Six menu items need less spacing on tablets */
+@media (min-width: 769px) and (max-width: 980px) {
+    header.site-header .shop-header-inner .main-nav ul { gap: 2px; }
+    header.site-header .shop-header-inner .main-nav li a { padding: 10px 8px; font-size: .84rem; }
+}

@@ -6,39 +6,55 @@
     <meta name="description" content="Contact 3W Ventures Honey for product enquiries, orders, and delivery information across Lagos State.">
     <title>Contact Us | 3W Ventures Honey</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="polish.css">
 </head>
 
 <body>
 
-    <!-- Announcement Bar -->
+    <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
     <div class="announcement-bar">
-        <p>Delivering honey across Lagos State</p>
+        Nature's Liquid Gold <span aria-hidden="true">✦</span>
+        Delivery within Lagos State
     </div>
 
-    <!-- Header -->
     <header class="site-header">
+        <div class="shop-header-inner">
 
-        <div class="brand">
-            <a href="index.html" aria-label="3W Ventures Honey Homepage">
-                <span class="brand-name">3W VENTURES</span>
-                <span class="brand-subtitle">HONEY · NATURE'S LIQUID GOLD</span>
+            <a href="index.html" class="site-logo" aria-label="3W Ventures Honey home">
+                3W Ventures <span>Honey</span>
+                <small>Nature's Liquid Gold</small>
             </a>
+
+            <button
+                class="shop-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="shop-navigation"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li>
+                        <a href="cart.html" class="shop-cart-link">
+                            Cart 🛒 (<span data-cart-count>0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
         </div>
-
-        <nav class="main-navigation" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="shop.html">Shop Honey</a>
-            <a href="about.html">Our Story</a>
-            <a href="contact.html" aria-current="page">Contact</a>
-            <a href="cart.html" class="cart-link">
-                Cart <span class="cart-count">0</span>
-            </a>
-        </nav>
-
     </header>
 
-    <!-- Main Content -->
     <main>
 
         <!-- Contact Hero -->
@@ -129,8 +145,7 @@
 
                     <p>
                         We currently deliver within Lagos State, Nigeria.
-                        Your delivery address will be reviewed, and your
-                        delivery fee confirmed before payment.
+                        Delivery or pickup, and any delivery fee, is agreed with you after payment.
                     </p>
 
                 </div>
@@ -272,10 +287,8 @@
 
                 </form>
 
-                <p class="form-status" aria-live="polite"></p>
+                <p class="form-status" role="status" aria-live="polite"></p>
 
-                <!-- The contact form will be connected to a working
-                     submission service during the integration stage. -->
 
             </div>
 
@@ -290,13 +303,11 @@
 
             <p>
                 Explore our available honey sizes, select the quantity
-                that suits your needs, and provide your delivery location
-                during checkout.
+                that suits your needs, and pay securely online.
             </p>
 
             <p>
-                Delivery is available within Lagos State. Your delivery
-                fee must be confirmed before you proceed to payment.
+                Delivery is available within Lagos State. After payment, message us to arrange delivery or pickup.
             </p>
 
             <a href="shop.html" class="button">
@@ -306,7 +317,7 @@
         </section>
 
         <!-- Frequently Asked Questions -->
-        <section class="contact-faq-section">
+        <section class="contact-faq-section" id="faq">
 
             <p class="eyebrow">A LITTLE MORE INFORMATION</p>
 
@@ -317,7 +328,7 @@
                 <h3>What sizes of honey are available?</h3>
 
                 <p>
-                    Our planned size range starts at ⅛ litre and extends
+                    Our size range starts at ⅛ litre and extends
                     to 25 litres. Visit the shop page to explore the
                     available options.
                 </p>
@@ -330,7 +341,7 @@
 
                 <p>
                     Delivery fees depend on your delivery location within
-                    Lagos State. The fee will be confirmed before payment.
+                    Lagos State. We agree the fee with you after you pay for your honey.
                 </p>
 
             </div>
@@ -340,8 +351,7 @@
                 <h3>When will I pay for my order?</h3>
 
                 <p>
-                    Your honey subtotal and delivery fee will be presented
-                    before you proceed to payment.
+                    You pay for your honey online at checkout. Delivery fees are not included in the honey price. We agree any fee with you afterwards.
                 </p>
 
             </div>
@@ -377,86 +387,36 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-
-        <div class="footer-brand">
-
-            <a href="index.html">
-                <span class="brand-name">3W VENTURES HONEY</span>
-            </a>
-
-            <p>Nature's Liquid Gold.</p>
-
-            <p>
-                Your destination for honey orders and product enquiries
-                across Lagos State.
-            </p>
-
-        </div>
-
-        <div class="footer-links">
-
-            <h3>Explore</h3>
-
-            <a href="index.html">Home</a>
-            <a href="shop.html">Shop Honey</a>
-            <a href="about.html">Our Story</a>
-            <a href="contact.html">Contact Us</a>
-
-        </div>
-
-        <div class="footer-links">
-
-            <h3>Customer Care</h3>
-
-            <a href="contact.html">Product Enquiries</a>
-            <a href="contact.html">Order Support</a>
-            <a href="contact.html">Delivery Information</a>
-            <a href="cart.html">Shopping Cart</a>
-
-        </div>
-
-        <div class="footer-contact">
-
-            <h3>Contact Us</h3>
-
-            <p>
-                Phone:
+    <!-- SHARED FOOTER: keep identical on every page (styles in footer.css) -->
+    <footer class="hv-footer">
+        <div class="hv-footer-grid">
+            <div>
+                <a class="hv-logo" href="index.html">3W Ventures <span>Honey</span></a>
+                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
+            </div>
+            <div>
+                <h2>Explore</h2>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop Honey</a>
+                <a href="about.html">Our Story</a>
+                <a href="index.html#our-process">Our Process</a>
+            </div>
+            <div>
+                <h2>Customer Care</h2>
+                <a href="contact.html">Contact Us</a>
+                <a href="contact.html#faq">FAQs</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
+            <div>
+                <h2>Get in Touch</h2>
                 <a href="tel:+2348055181850">08055181850</a>
-            </p>
-
-            <p>
-                Email:
-                <a href="mailto:ajoselateephat0@gmail.com">
-                    ajoselateephat0@gmail.com
-                </a>
-            </p>
-
-            <p>
-                <a
-                    href="https://wa.me/2348055181850"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Chat on WhatsApp
-                </a>
-            </p>
-
-            <p>Delivery area: Lagos State, Nigeria.</p>
-
+                <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a>
+                <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </div>
         </div>
-
-        <div class="footer-bottom">
-
-            <p>
-                &copy; 2026 3W Ventures Honey. All rights reserved.
-            </p>
-
-        </div>
-
+        <p class="hv-footer-bottom">&copy; 2026 3W Ventures Honey. All rights reserved.</p>
     </footer>
-    <script src="java/java.js" defer></script>
+    <script src="java.js" defer></script>
 
 </body>
 </html>

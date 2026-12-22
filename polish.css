@@ -1,0 +1,102 @@
+/* Layout and finishing touches. Load after style.css. */
+[hidden] { display: none !important; }
+
+main h1, main h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.02em; }
+main h1 em { color: #a77a13; }
+
+/* ---------- Home ---------- */
+main > section.hero-section { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 72px; }
+main > section.hero-section .hero-image::after { display: none; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+
+.brand-highlights, .process-grid, .cart-assurance-section { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.brand-highlights, .cart-assurance-section { width: min(1180px, calc(100% - 40px)); margin: 0 auto 70px; }
+.highlight-item, .process-card, .assurance-item { background: #fff; border: 1px solid #eadfca; border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 4px 14px rgba(36,23,15,.05); }
+.highlight-item h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.highlight-symbol, .process-number { display: inline-grid; place-items: center; width: 50px; height: 50px; margin-bottom: 14px; border-radius: 50%; background: #f8f0df; color: #a77a13; font-weight: 800; font-size: 1.2rem; }
+
+.honey-collection { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 80px; }
+.honey-collection .product-information { padding: 22px; }
+.honey-collection .product-category { color: #a77a13; font-size: .72rem; font-weight: 800; letter-spacing: .1em; margin-bottom: 8px; }
+.collection-footer { text-align: center; margin-top: 38px; }
+
+.our-process { background: #f8f0df; padding: 80px 0; }
+.process-container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+.our-story { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 80px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+.delivery-section, .customer-service, .contact-delivery-section { text-align: center; padding: 70px 20px; }
+.delivery-section { background: #24170f; }
+main .delivery-section h2 { color: #fff; margin-bottom: 14px; }
+main .delivery-section p { color: #e9dac4; max-width: 620px; margin: 0 auto 18px; }
+.customer-service p { max-width: 560px; margin: 12px auto 24px; color: #75685c; }
+
+/* ---------- Shop ---------- */
+.shop-hero { background: linear-gradient(135deg, #fff9ed, #f7e8c4); padding: 60px 0; }
+.shop-hero-inner { display: grid; grid-template-columns: 1.05fr .95fr; gap: 52px; align-items: center; }
+main .shop-hero h1 { margin: 6px 0 20px; font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
+.shop-hero p { color: #75685c; font-size: 1.05rem; margin-bottom: 24px; max-width: 540px; }
+.shop-hero .shop-hero-note { margin: 18px 0 0; font-size: .9rem; font-weight: 700; }
+.shop-hero-visual .shop-hero-stamp { position: absolute; right: 26px; bottom: 26px; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px; background: rgba(255,249,237,.95); font-weight: 800; line-height: 1.3; }
+.shop-collection-section { padding: 64px 0 80px; }
+.shop-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 30px; }
+.shop-section-heading .shop-filters { margin: 0; }
+.shop-section-heading .shop-filters label { margin: 0; }
+.shop-product-card { display: flex; flex-direction: column; }
+.shop-product-details { flex: 1; display: flex; flex-direction: column; padding: 22px; }
+.shop-product-details p { color: #75685c; }
+.shop-product-details .shop-product-price { margin-top: auto; }
+.shop-product-details .shop-add-button, .shop-product-details .shop-quantity { width: 100%; margin: 0; }
+.shop-product-tag { color: #a77a13; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.shop-product-image { position: relative; }
+.shop-product-image img { height: 100%; }
+.shop-image-label { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(255,249,237,.95); font-size: .72rem; font-weight: 800; }
+body:has(.shop-cart-bar:not([hidden])) footer.hv-footer { padding-bottom: 120px; }
+
+/* ---------- Cart ---------- */
+.cart-assurance-section { margin-top: 20px; }
+.cart-items .cart-item { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+
+/* ---------- About ---------- */
+main .about-contact .secondary-button { color: #fff; border-color: #d4a72c; }
+main .about-contact .secondary-button:hover { color: #24170f; }
+main .about-contact h2 { color: #fff; }
+.about-products { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.value-number { color: #a77a13; font-weight: 800; }
+
+/* ---------- Contact ---------- */
+.contact-introduction .contact-detail { display: block; }
+.contact-introduction .contact-detail h3 { margin-bottom: 4px; }
+.contact-introduction .contact-detail p { margin-bottom: 4px; }
+.contact-delivery-section { background: #f8f0df; }
+.contact-delivery-section p { max-width: 640px; margin: 0 auto 14px; }
+.contact-faq-section { width: min(850px, calc(100% - 40px)); margin: 0 auto; padding: 72px 0; }
+.contact-faq-section > h2, .contact-faq-section > .eyebrow { display: block; text-align: center; }
+.contact-faq-section > h2 { margin-bottom: 28px; }
+.contact-faq-section .faq-item { padding: 22px 26px; }
+.form-status { margin-top: 14px; font-weight: 700; text-align: center; }
+
+@media (max-width: 850px) {
+    .brand-highlights, .process-grid, .cart-assurance-section, .our-story, .shop-hero-inner, .about-products { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .cart-items .cart-item { grid-template-columns: minmax(0, 1fr) auto; }
+    main > section.hero-section { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+    .hero-image img { height: 340px; }
+}
+
+/* One product per row on phones */
+@media (max-width: 520px) {
+    body .shop-product-grid#shop-products,
+    body .honey-collection .product-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Account ---------- */
+.account-card { width: min(460px, calc(100% - 32px)); margin: 48px auto 72px; padding: 32px; background: #fff; border: 1px solid #eadfca; border-radius: 16px; box-shadow: 0 12px 32px rgba(36,23,15,.08); }
+.account-card h2 { font-size: 1.7rem; margin-bottom: 22px; text-align: center; }
+.account-card .button { width: 100%; }
+.account-card .account-link { display: block; margin: 16px auto 0; padding: 0; border: 0; background: none; color: #8a6410; font-weight: 700; }
+.account-details { margin-bottom: 24px; }
+.account-details dt { color: #75685c; font-size: .82rem; }
+.account-details dd { font-weight: 700; margin-bottom: 14px; overflow-wrap: anywhere; }
+#auth-message { margin-top: 18px; text-align: center; font-weight: 700; }

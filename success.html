@@ -605,32 +605,54 @@
                 width: 100%;
             }
         }
+        [hidden] { display: none !important; }
     </style>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
+    <div class="announcement-bar">
+        Nature's Liquid Gold <span aria-hidden="true">✦</span>
+        Delivery within Lagos State
+    </div>
 
     <header class="site-header">
-        <div class="container header-content">
+        <div class="shop-header-inner">
 
-            <a href="index.html" class="brand">
+            <a href="index.html" class="site-logo" aria-label="3W Ventures Honey home">
                 3W Ventures <span>Honey</span>
+                <small>Nature's Liquid Gold</small>
             </a>
 
-            <nav class="navigation" aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="shop.html">Shop</a>
-                <a href="about.html">About Us</a>
-                <a href="contact(1).html">Contact</a>
+            <button
+                class="shop-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="shop-navigation"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li>
+                        <a href="cart.html" class="shop-cart-link">
+                            Cart 🛒 (<span data-cart-count>0</span>)
+                        </a>
+                    </li>
+                </ul>
             </nav>
 
         </div>
     </header>
-
-
-    <!-- MAIN CONTENT -->
 
     <main>
         <div class="container">
@@ -955,49 +977,34 @@
     </main>
 
 
-    <!-- FOOTER -->
-
-    <footer class="site-footer">
-
-        <div class="container">
-
-            <div class="footer-brand">
-                3W Ventures <span>Honey</span>
+    <!-- SHARED FOOTER: keep identical on every page (styles in footer.css) -->
+    <footer class="hv-footer">
+        <div class="hv-footer-grid">
+            <div>
+                <a class="hv-logo" href="index.html">3W Ventures <span>Honey</span></a>
+                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
             </div>
-
-            <p>
-                Natural sweetness, straight from nature.
-            </p>
-
-            <div class="footer-links">
-
+            <div>
+                <h2>Explore</h2>
                 <a href="index.html">Home</a>
-
-                <a href="shop.html">Shop</a>
-
-                <a href="about.html">About Us</a>
-
-                <a href="contact(1).html">Contact Us</a>
-
+                <a href="shop.html">Shop Honey</a>
+                <a href="about.html">Our Story</a>
+                <a href="index.html#our-process">Our Process</a>
             </div>
-
-            <p>
-                Email:
-                <a
-                    href="mailto:ajoselateephat0@gmail.com"
-                    style="color: #ffffff;"
-                >
-                    ajoselateephat0@gmail.com
-                </a>
-            </p>
-
-            <p>
-                &copy; <span id="current-year"></span>
-                3W Ventures Honey. All rights reserved.
-            </p>
-
+            <div>
+                <h2>Customer Care</h2>
+                <a href="contact.html">Contact Us</a>
+                <a href="contact.html#faq">FAQs</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
+            <div>
+                <h2>Get in Touch</h2>
+                <a href="tel:+2348055181850">08055181850</a>
+                <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a>
+                <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </div>
         </div>
-
+        <p class="hv-footer-bottom">&copy; 2026 3W Ventures Honey. All rights reserved.</p>
     </footer>
 
 
@@ -1072,17 +1079,6 @@
                 params.get("trxref") ||
                 params.get("ref");
 
-            getElement("order-reference").textContent =
-                reference || "Order Received";
-
-
-            /*
-             * CURRENT YEAR
-             */
-
-            getElement("current-year").textContent =
-                new Date().getFullYear();
-
 
             /*
              * LOAD ORDER DETAILS
@@ -1113,6 +1109,27 @@
 
             }
 
+
+            /*
+             * Only show a success message for an order that reached payment.
+             */
+
+            const paidReference = pendingOrder && pendingOrder.transactionReference;
+
+            if (!paidReference) {
+                pendingOrder = null;
+                getElement("confirmation-heading").textContent = "No recent order found";
+                getElement("confirmation-message").textContent =
+                    "If you have just paid, please contact us on WhatsApp with your Paystack reference.";
+                getElement("order-status").textContent = "Not found";
+                getElement("payment-status").textContent = "Not confirmed";
+                document.querySelectorAll(".status-value.success").forEach(el => el.classList.remove("success"));
+                document.querySelector(".success-icon").hidden = true;
+                document.querySelector(".success-badge").hidden = true;
+            }
+
+            const orderReference = paidReference || reference || "Not available";
+            getElement("order-reference").textContent = orderReference;
 
             /*
              * IDENTIFY PRODUCTS
@@ -1348,7 +1365,7 @@
                 "Hello 3W Ventures Honey!",
                 "",
                 "I have placed an order and would like to arrange delivery or pickup.",
-                "Order reference: " + (reference || "Order Received"),
+                "Order reference: " + orderReference,
                 "",
                 "MY ORDER:"
             ];
@@ -1396,6 +1413,8 @@
 
         });
     </script>
+
+    <script src="java.js" defer></script>
 
 </body>
 </html>

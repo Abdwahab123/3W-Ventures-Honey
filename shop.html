@@ -8,18 +8,22 @@
 
     <title>Shop Honey | 3W Ventures Honey</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="polish.css">
 </head>
 
 <body class="honey-shop-page">
 
+    <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
     <div class="announcement-bar">
         Nature's Liquid Gold <span aria-hidden="true">✦</span>
         Delivery within Lagos State
     </div>
 
     <header class="site-header">
-        <div class="container shop-header-inner">
+        <div class="shop-header-inner">
 
             <a href="index.html" class="site-logo" aria-label="3W Ventures Honey home">
                 3W Ventures <span>Honey</span>
@@ -41,6 +45,7 @@
                     <li><a href="shop.html" aria-current="page">Shop</a></li>
                     <li><a href="about.html">Our Story</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
                     <li>
                         <a href="cart.html" class="shop-cart-link">
                             Cart 🛒 (<span data-cart-count>0</span>)
@@ -321,8 +326,7 @@
                         </strong>
 
                         <p>
-                            We'll review your delivery address and confirm
-                            the delivery fee before you make payment.
+                            After payment, we'll agree delivery or pickup, and any delivery fee, with you.
                         </p>
                     </div>
                 </aside>
@@ -350,52 +354,34 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container">
-
-            <div class="footer-grid">
-                <div>
-                    <h3>3W Ventures Honey</h3>
-                    <p>Nature's Liquid Gold.</p>
-                    <p>Bringing sweetness to your everyday moments.</p>
-                </div>
-
-                <div>
-                    <h3>Explore</h3>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="shop.html">Shop Honey</a></li>
-                        <li><a href="about.html">Our Story</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Customer Care</h3>
-                    <ul class="footer-links">
-                        <li><a href="contact.html">Contact Us</a></li>
-                        <li><a href="cart.html">Shopping Cart</a></li>
-                        <li><a href="faq.html">FAQs</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Delivery</h3>
-                    <p>Delivery within Lagos State only.</p>
-                    <p>Fees are confirmed before payment.</p>
-                </div>
+    <!-- SHARED FOOTER: keep identical on every page (styles in footer.css) -->
+    <footer class="hv-footer">
+        <div class="hv-footer-grid">
+            <div>
+                <a class="hv-logo" href="index.html">3W Ventures <span>Honey</span></a>
+                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
             </div>
-
-            <div class="footer-bottom">
-                <p>
-                    &copy; <span id="copyright-year">2026</span>
-                    3W Ventures Honey. All rights reserved.
-                </p>
-
-                <p>Nature's Liquid Gold.</p>
+            <div>
+                <h2>Explore</h2>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop Honey</a>
+                <a href="about.html">Our Story</a>
+                <a href="index.html#our-process">Our Process</a>
             </div>
-
+            <div>
+                <h2>Customer Care</h2>
+                <a href="contact.html">Contact Us</a>
+                <a href="contact.html#faq">FAQs</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
+            <div>
+                <h2>Get in Touch</h2>
+                <a href="tel:+2348055181850">08055181850</a>
+                <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a>
+                <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </div>
         </div>
+        <p class="hv-footer-bottom">&copy; 2026 3W Ventures Honey. All rights reserved.</p>
     </footer>
 
     <!-- BOTTOM CART BAR -->
@@ -419,7 +405,7 @@
         </a>
     </div>
 
-    <!-- GENERATE WHOLE-LITRE PRODUCTS AND MOBILE NAVIGATION -->
+    <!-- GENERATE WHOLE-LITRE PRODUCTS -->
     <script>
         (() => {
             const grid = document.getElementById("shop-products");
@@ -576,32 +562,22 @@ const image = imageLinks[product.litres] || "";
                     });
             }
 
-            filter.addEventListener("change", renderProducts);
-            renderProducts();
-        })();
+            filter.addEventListener("change", () => {
+                renderProducts();
 
-        (() => {
-            const toggle = document.querySelector(".shop-menu-toggle");
-            const nav = document.getElementById("shop-navigation");
+                // The three small jars are written in the HTML, so hide them here.
+                grid.querySelectorAll("[data-product-card]:not([data-generated-product])")
+                    .forEach(card => {
+                        card.hidden = !["all", "small"].includes(filter.value);
+                    });
 
-            if (!toggle || !nav) return;
-
-            toggle.addEventListener("click", () => {
-                const open =
-                    toggle.getAttribute("aria-expanded") === "true";
-
-                toggle.setAttribute("aria-expanded", String(!open));
-                nav.classList.toggle("is-open", !open);
-
-                toggle.setAttribute(
-                    "aria-label",
-                    open ? "Open navigation menu" : "Close navigation menu"
-                );
+                window.HoneyShop.updateCartDisplay();
             });
+            renderProducts();
         })();
     </script>
 
-    <script src="java/java.js" defer></script>
+    <script src="java.js" defer></script>
 
 </body>
 </html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | 3W Ventures Honey</title>
+
+    <meta name="description"
+        content="Log in or create your 3W Ventures Honey account.">
+    
+        <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="polish.css">
+</head>
+
+<body>
+
+    <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
+    <div class="announcement-bar">
+        Nature's Liquid Gold <span aria-hidden="true">✦</span>
+        Delivery within Lagos State
+    </div>
+
+    <header class="site-header">
+        <div class="shop-header-inner">
+
+            <a href="index.html" class="site-logo" aria-label="3W Ventures Honey home">
+                3W Ventures <span>Honey</span>
+                <small>Nature's Liquid Gold</small>
+            </a>
+
+            <button
+                class="shop-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="shop-navigation"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html" aria-current="page">Account</a></li>
+                    <li>
+                        <a href="cart.html" class="shop-cart-link">
+                            Cart 🛒 (<span data-cart-count>0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h1>Welcome to 3W Ventures Honey</h1>
+            <p>Log in to fill in your details faster at checkout. You can also check out without an account.</p>
+        </section>
+
+        <section class="account-card" data-account>
+
+            <div data-view="login" hidden>
+                <h2>Log In</h2>
+                <form id="login-form" method="post">
+                    <div class="form-group">
+                        <label for="login-email">Email address</label>
+                        <input type="email" id="login-email" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="button">Log In</button>
+                </form>
+                <button type="button" class="account-link" data-show="forgot">Forgot your password?</button>
+                <button type="button" class="account-link" data-show="signup">New here? Create an account</button>
+            </div>
+
+            <div data-view="signup" hidden>
+                <h2>Create an Account</h2>
+                <form id="signup-form" method="post">
+                    <div class="form-group">
+                        <label for="signup-name">Full name</label>
+                        <input type="text" id="signup-name" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Phone number</label>
+                        <input type="tel" id="signup-phone" autocomplete="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email address</label>
+                        <input type="email" id="signup-email" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password (at least 8 characters)</label>
+                        <input type="password" id="signup-password" autocomplete="new-password" minlength="8" required>
+                    </div>
+                    <button type="submit" class="button">Sign Up</button>
+                </form>
+                <button type="button" class="account-link" data-show="login">Already have an account? Log in</button>
+            </div>
+
+            <div data-view="forgot" hidden>
+                <h2>Reset Your Password</h2>
+                <form id="forgot-form" method="post">
+                    <div class="form-group">
+                        <label for="forgot-email">Email address</label>
+                        <input type="email" id="forgot-email" autocomplete="email" required>
+                    </div>
+                    <button type="submit" class="button">Send Reset Link</button>
+                </form>
+                <button type="button" class="account-link" data-show="login">Back to log in</button>
+            </div>
+
+            <div data-view="new-password" hidden>
+                <h2>Choose a New Password</h2>
+                <form id="password-form" method="post">
+                    <div class="form-group">
+                        <label for="new-password">New password (at least 8 characters)</label>
+                        <input type="password" id="new-password" autocomplete="new-password" minlength="8" required>
+                    </div>
+                    <button type="submit" class="button">Save Password</button>
+                </form>
+            </div>
+
+            <div data-view="profile" hidden>
+                <h2>My Account</h2>
+                <dl class="account-details">
+                    <dt>Name</dt><dd id="profile-name"></dd>
+                    <dt>Email</dt><dd id="profile-email"></dd>
+                    <dt>Phone</dt><dd id="profile-phone"></dd>
+                </dl>
+                <a href="shop.html" class="button">Shop Honey</a>
+                <button type="button" class="account-link" id="logout">Log out</button>
+            </div>
+
+            <p id="auth-message" role="status"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- SHARED FOOTER: keep identical on every page (styles in footer.css) -->
+    <footer class="hv-footer">
+        <div class="hv-footer-grid">
+            <div>
+                <a class="hv-logo" href="index.html">3W Ventures <span>Honey</span></a>
+                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
+            </div>
+            <div>
+                <h2>Explore</h2>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop Honey</a>
+                <a href="about.html">Our Story</a>
+                <a href="index.html#our-process">Our Process</a>
+            </div>
+            <div>
+                <h2>Customer Care</h2>
+                <a href="contact.html">Contact Us</a>
+                <a href="contact.html#faq">FAQs</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
+            <div>
+                <h2>Get in Touch</h2>
+                <a href="tel:+2348055181850">08055181850</a>
+                <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a>
+                <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </div>
+        </div>
+        <p class="hv-footer-bottom">&copy; 2026 3W Ventures Honey. All rights reserved.</p>
+    </footer>
+<script src="java.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer></script>
+    <script src="auth.js" defer></script>
+</body>
+
+</html>

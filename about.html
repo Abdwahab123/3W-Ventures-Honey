@@ -10,41 +10,54 @@
     <meta name="description"
         content="Discover the story and values behind 3W Ventures Honey, Nature's Liquid Gold. Learn about our approach to product selection, customer service, and honey ordering.">
     
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="polish.css">
 </head>
 
 <body>
 
-    <!-- ANNOUNCEMENT BAR -->
-    <header>
+    <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
+    <div class="announcement-bar">
+        Nature's Liquid Gold <span aria-hidden="true">✦</span>
+        Delivery within Lagos State
+    </div>
 
-        <div class="announcement-bar">
-            <p>3W VENTURES HONEY — NATURE'S LIQUID GOLD</p>
+    <header class="site-header">
+        <div class="shop-header-inner">
+
+            <a href="index.html" class="site-logo" aria-label="3W Ventures Honey home">
+                3W Ventures <span>Honey</span>
+                <small>Nature's Liquid Gold</small>
+            </a>
+
+            <button
+                class="shop-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="shop-navigation"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html" aria-current="page">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li>
+                        <a href="cart.html" class="shop-cart-link">
+                            Cart 🛒 (<span data-cart-count>0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
         </div>
-
-        <!-- MAIN NAVIGATION -->
-        <nav aria-label="Main navigation">
-
-            <a href="index.html" aria-label="3W Ventures Honey homepage">
-                <span>3W VENTURES</span>
-                <span>NATURE'S LIQUID GOLD</span>
-            </a>
-
-            <div class="navigation-links">
-                <a href="index.html">Home</a>
-                <a href="shop.html">Shop Honey</a>
-                <a href="about.html" aria-current="page">Our Story</a>
-                <a href="contact.html">Contact</a>
-            </div>
-
-            <a href="cart.html">
-                Shopping Cart <span class="cart-count">0</span>
-            </a>
-
-        </nav>
-
     </header>
-
 
     <main>
 
@@ -68,10 +81,6 @@
 
             <div class="story-image">
 
-                <!-- IMAGE PLACEHOLDER:
-                     Save a suitable honey jar photograph as:
-                     images/about-honey.jpg
-                -->
 
                 <img
                     src="https://i.ibb.co/DDKwvQT6/download.jpg"
@@ -198,8 +207,7 @@
 
                 <p>
                     Prices are displayed in Nigerian naira. Delivery
-                    arrangements are available within Lagos State, and
-                    the applicable delivery fee is confirmed before payment.
+                    arrangements are available within Lagos State, and any delivery fee is agreed with you after you pay for your honey.
                 </p>
 
                 <a href="shop.html" class="primary-button">
@@ -211,13 +219,9 @@
 
             <div class="about-products-image">
 
-                <!-- IMAGE PLACEHOLDER:
-                     Save a suitable honey collection photograph as:
-                     images/honey-collection.jpg
-                -->
 
                 <img
-                    src="images/honey-collection.jpg"
+                    src="https://i.ibb.co/5Xffsqnz/CD44-A8-CD-DB54-4-F91-AD48-9-CA750-DBF141.png"
                     alt="A collection of honey containers in different sizes">
 
             </div>
@@ -234,14 +238,12 @@
 
             <p>
                 We aim to make ordering from 3W Ventures Honey simple.
-                Choose your products, provide your delivery details,
-                and review the order information before completing payment.
+                Choose your products, review your order, and pay securely online.
             </p>
 
             <p>
                 We currently arrange deliveries within Lagos State.
-                Your delivery fee will be confirmed after your delivery
-                location has been reviewed.
+                After payment, we will agree delivery or pickup and any delivery fee with you.
             </p>
 
             <a href="shop.html" class="primary-button">
@@ -270,56 +272,36 @@
     </main>
 
 
-    <!-- WEBSITE FOOTER -->
-    <footer class="site-footer">
-
-        <div class="footer-brand">
-
-            <a href="index.html">
-                <strong>3W VENTURES HONEY</strong>
-            </a>
-
-            <p>Nature's Liquid Gold.</p>
-
-            <p>
-                Honey ordering and delivery arrangements within Lagos State.
-            </p>
-
+    <!-- SHARED FOOTER: keep identical on every page (styles in footer.css) -->
+    <footer class="hv-footer">
+        <div class="hv-footer-grid">
+            <div>
+                <a class="hv-logo" href="index.html">3W Ventures <span>Honey</span></a>
+                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
+            </div>
+            <div>
+                <h2>Explore</h2>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop Honey</a>
+                <a href="about.html">Our Story</a>
+                <a href="index.html#our-process">Our Process</a>
+            </div>
+            <div>
+                <h2>Customer Care</h2>
+                <a href="contact.html">Contact Us</a>
+                <a href="contact.html#faq">FAQs</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
+            <div>
+                <h2>Get in Touch</h2>
+                <a href="tel:+2348055181850">08055181850</a>
+                <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a>
+                <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </div>
         </div>
-
-
-        <div class="footer-links">
-
-            <h2>Explore</h2>
-
-            <a href="index.html">Home</a>
-            <a href="shop.html">Shop Honey</a>
-            <a href="about.html">Our Story</a>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <h2>Customer Care</h2>
-
-            <a href="contact.html">Contact Us</a>
-            <a href="cart.html">Shopping Cart</a>
-            <a href="checkout.html">Checkout</a>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                &copy; 3W Ventures Honey. All rights reserved.
-            </p>
-
-        </div>
-
+        <p class="hv-footer-bottom">&copy; 2026 3W Ventures Honey. All rights reserved.</p>
     </footer>
-<script src="java/java.js" defer></script>
+<script src="java.js" defer></script>
 </body>
 
 </html>

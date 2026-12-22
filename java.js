@@ -711,225 +711,77 @@ const HoneyShop = (() => {
         ).forEach(button => {
             button.disabled = getCart().length === 0;
         });
-
-        const order = getPendingOrder();
-
-        if (!order) {
-            return;
-        }
-
-        const subtotal = document.querySelector(
-            "[data-checkout-subtotal]"
-        );
-
-        const total = document.querySelector(
-            "[data-checkout-total]"
-        );
-
-        const deliveryFee = document.querySelector(
-            "[data-delivery-fee]"
-        );
-
-        if (subtotal) {
-            subtotal.textContent = formatMoney(
-                order.subtotal
-            );
-        }
-
-        if (deliveryFee) {
-            const feeText = order.deliveryFeeConfirmed
-                ? formatMoney(order.deliveryFee)
-                : "Awaiting confirmation";
-
-            if ("value" in deliveryFee) {
-                deliveryFee.value = feeText;
-            } else {
-                deliveryFee.textContent = feeText;
-            }
-        }
-
-        if (total) {            const confirmedFee =
-                order.deliveryFeeConfirmed
-                    ? Number(order.deliveryFee || 0)
-                    : 0;
-
-            total.textContent = formatMoney(
-                Number(order.subtotal || 0) + confirmedFee
-            );
-        }
     }
 
     /* MOBILE NAVIGATION */
 
     function initialiseMobileNavigation() {
+        const toggle = document.querySelector(".shop-menu-toggle");
         const nav = document.querySelector(".main-nav");
 
-        if (!nav) {
+        if (!toggle || !nav) {
             return;
         }
 
-        const headerContainer = nav.parentElement;
-
-        if (!headerContainer) {
-            return;
-        }
-
-        let toggle = headerContainer.querySelector(
-            ".mobile-nav-toggle"
-        );
-
-        /* Create the menu button if it doesn't exist. */
-
-        if (!toggle) {
-            toggle = document.createElement("button");
-
-            toggle.type = "button";
-            toggle.className = "mobile-nav-toggle";
-
-            toggle.innerHTML = `
-                <span aria-hidden="true">☰</span>
-                <span>Menu</span>
-            `;
-
+        const setOpen = open => {
+            nav.classList.toggle("is-open", open);
+            toggle.textContent = open ? "✕" : "☰";
+            toggle.setAttribute("aria-expanded", String(open));
             toggle.setAttribute(
                 "aria-label",
-                "Open navigation menu"
+                open ? "Close navigation menu" : "Open navigation menu"
             );
-
-            toggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-            Object.assign(toggle.style, {
-                display: "none",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                padding: "10px 14px",
-                border: "1px solid #d4af37",
-                borderRadius: "8px",
-                background: "#ffffff",
-                color: "#392619",
-                font: "inherit",
-                fontWeight: "600",
-                cursor: "pointer"
-            });
-
-            nav.parentElement.insertBefore(toggle, nav);
-        }
-
-        if (!nav.id) {
-            nav.id = "main-navigation";
-        }
-
-        toggle.setAttribute("aria-controls", nav.id);
-
-        /* Add responsive navigation styles. */
-
-        if (!document.querySelector("#honey-mobile-nav-styles")) {
-            const style = document.createElement("style");
-
-            style.id = "honey-mobile-nav-styles";
-
-            style.textContent = `
-                @media (max-width: 768px) {
-                    .mobile-nav-toggle {
-                        display: inline-flex !important;
-                    }
-
-                    .site-header > .container {
-                        position: relative;
-                    }
-
-                    .main-nav {
-                        display: none;
-                        width: 100%;
-                    }
-
-                    .main-nav.is-open {
-                        display: block !important;
-                    }
-
-                    .site-header > .container {
-                        flex-wrap: wrap;
-                    }
-
-                    .main-nav ul {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 0;
-                        width: 100%;
-                    }
-
-                    .main-nav li {
-                        width: 100%;
-                    }
-
-                    .main-nav a {
-                        display: block;
-                        padding: 12px 8px;
-                    }
-                }
-
-                @media (min-width: 769px) {
-                    .mobile-nav-toggle {
-                        display: none !important;
-                    }
-
-                    .main-nav {
-                        display: block !important;
-                    }
-                }
-            `;
-
-            document.head.appendChild(style);
-        }
+        };
 
         toggle.addEventListener("click", () => {
-            const isOpen = nav.classList.toggle("is-open");
-
-            toggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-            toggle.setAttribute(
-                "aria-label",
-                isOpen
-                    ? "Close navigation menu"
-                    : "Open navigation menu"
-            );
-
-            toggle.querySelector(
-                '[aria-hidden="true"]'
-            ).textContent = isOpen ? "✕" : "☰";
+            setOpen(!nav.classList.contains("is-open"));
         });
 
-        /* Close the mobile menu after a navigation link is clicked. */
-
         nav.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                nav.classList.remove("is-open");
+            link.addEventListener("click", () => setOpen(false));
+        });
+    }
 
-                toggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+    /* CONTACT FORM */
 
-                toggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
+    function initialiseContactForm() {
+        const form = document.querySelector("#contact-form");
 
-                const icon = toggle.querySelector(
-                    '[aria-hidden="true"]'
-                );
+        if (!form) {
+            return;
+        }
 
-                if (icon) {
-                    icon.textContent = "☰";
+        const status = document.querySelector(".form-status");
+        const button = form.querySelector('[type="submit"]');
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            button.disabled = true;
+            status.textContent = "Sending your message…";
+
+            const data = new FormData(form);
+            data.append("_subject", "3W Ventures Honey — website enquiry");
+
+            try {
+                const response = await fetch("https://formspree.io/f/mzedonrg", {
+                    method: "POST",
+                    body: data,
+                    headers: { Accept: "application/json" }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Message not accepted");
                 }
-            });
+
+                form.reset();
+                status.textContent = "Thank you. Your message has been sent.";
+
+            } catch (error) {
+                status.textContent =
+                    "Sorry, your message was not sent. Please call or WhatsApp 08055181850.";
+            }
+
+            button.disabled = false;
         });
     }
 
@@ -1141,6 +993,8 @@ const HoneyShop = (() => {
         initialiseEvents();
 
         initialiseMobileNavigation();
+
+        initialiseContactForm();
 
         createShopCartBar();
 
