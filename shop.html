@@ -83,7 +83,7 @@
 
                 <div class="shop-hero-visual">
                     <img
-                        src="https://i.ibb.co/DDKwvQT6/download.jpg"
+                        src="images/honey-hero.jpg"
                         alt="Honey jar and golden honey"
                         fetchpriority="high">
 
@@ -133,7 +133,7 @@
 
                         <div class="shop-product-image">
                             <img
-                                src="https://i.ibb.co/JRM8fcsT/127-EA885-6-E93-4-C2-A-AC1-A-484815-C1-A9-A3.png"
+                                src="images/honey-125ml.jpg"
                                 alt="⅛ litre honey jar"
                                 loading="lazy">
 
@@ -195,7 +195,7 @@
 
                         <div class="shop-product-image">
                             <img
-                                src="https://i.ibb.co/cc3QNKNG/F1-A08872-77-EF-4-EB9-AA9-F-56-AAE7-B7-B4-CE.png"
+                                src="images/honey-250ml.jpg"
                                 alt="¼ litre honey jar"
                                 loading="lazy">
 
@@ -257,7 +257,7 @@
 
                         <div class="shop-product-image">
                             <img
-                                src="https://i.ibb.co/5Xffsqnz/CD44-A8-CD-DB54-4-F91-AD48-9-CA750-DBF141.png"
+                                src="images/honey-500ml.jpg"
                                 alt="½ litre honey jar"
                                 loading="lazy">
 
@@ -474,35 +474,9 @@
                         card.dataset.productSize = product.size;
                         card.dataset.generatedProduct = "true";
 
-                        const imageLinks = {
-    1: "https://i.ibb.co/BK4sY8JP/DB82-A609-D0-A2-45-F8-A773-02-E5-F6-EA4-B5-C.png",
-    2: "https://i.ibb.co/PzMnVdF3/402-B1579-4-DFE-4-C17-B7-F1-2219825-F26-BA.png",
-    3: "https://i.ibb.co/m5C25pb6/69823104-D592-40-A4-8276-540171-ED7-AD7.png",
-    4: "https://i.ibb.co/bRDsjWQ7/1-ED18588-7-EE0-4325-99-F1-B76296-F577-D2.png",
-    5: "https://i.ibb.co/MDT6Q39b/93063166-B473-45-E9-BA19-8-E9-FFE0-F0-FB0.png",
-    6: "https://i.ibb.co/v6PyMHB9/428-EACEE-CCDC-49-C3-B684-B192-CB8064-CF.png",
-    7: "https://i.ibb.co/SXsdcQq9/BB81363-A-EF5-A-4-EA7-BA60-52-FED12-EDEAD.png",
-    8: "https://i.ibb.co/8g9KPmg4/0-AD790-F5-08-DA-4-F82-8-DEF-F90-BA2-B035-E3.png",
-    9: "https://i.ibb.co/tPcTmj12/1-D752-BC8-B2-A2-4-E08-9-EC1-FC8-A9-A4-BE9-BF.png",
-    10: "https://i.ibb.co/0pH8BPSQ/IMG-6274.jpg",
-    11: "https://i.ibb.co/CXssJs8/IMG-6275.jpg",
-    12: "https://i.ibb.co/3KnGW9L/IMG-6276.jpg",
-    13: "https://i.ibb.co/C5RNYyJj/IMG-6277.jpg",
-    14: "https://i.ibb.co/xSLw90w8/IMG-6278.jpg",
-    15: "https://i.ibb.co/Csmw2rKT/IMG-6279.jpg",
-    16: "https://i.ibb.co/fYJd763d/IMG-6280.jpg",
-    17: "https://i.ibb.co/n8r6CfQK/IMG-6281.jpg",
-    18: "https://i.ibb.co/fV8y0dHv/IMG-6282.jpg",
-    19: "https://i.ibb.co/3yjySNMR/IMG-6283.jpg",
-    20: "https://i.ibb.co/BHKymmWD/IMG-6284.jpg",
-    21: "https://i.ibb.co/39ztmZMZ/IMG-6285.jpg",
-    22: "https://i.ibb.co/ynbRhQhj/IMG-6286.jpg",
-    23: "https://i.ibb.co/yczcC2X6/IMG-6287.jpg",
-    24: "https://i.ibb.co/Q3SPLBnN/IMG-6288.jpg",
-    25: "https://i.ibb.co/wFyd5ZVj/IMG-6289.jpg"
-};
-
-const image = imageLinks[product.litres] || "";
+                        const image = product.litres === 1
+                            ? "images/honey-hero.jpg"
+                            : "images/honey-500ml.jpg";
 
                         card.innerHTML = `
                             <div class="shop-product-image">
