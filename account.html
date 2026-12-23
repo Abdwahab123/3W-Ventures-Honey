@@ -11,54 +11,13 @@
         content="Log in or create your 3W Ventures Honey account.">
     
         <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="header.css">
-    <link rel="stylesheet" href="footer.css">
     <link rel="stylesheet" href="polish.css">
     <link rel="stylesheet" href="account.css">
 </head>
 
-<body>
+<body class="account-body">
 
-    <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
-    <div class="announcement-bar">
-        Nature's Liquid Gold <span aria-hidden="true">✦</span>
-        Delivery within Lagos State
-    </div>
-
-    <header class="site-header">
-        <div class="shop-header-inner">
-
-            <a href="home.html" class="site-logo" aria-label="3W Ventures Honey home">
-                3W Ventures <span>Honey</span>
-                <small>Nature's Liquid Gold</small>
-            </a>
-
-            <button
-                class="shop-menu-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="shop-navigation"
-                aria-label="Open navigation menu">
-                ☰
-            </button>
-
-            <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
-                <ul>
-                    <li><a href="home.html">Home</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">Our Story</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="account.html" aria-current="page">Account</a></li>
-                    <li>
-                        <a href="cart.html" class="shop-cart-link">
-                            Cart 🛒 (<span data-cart-count>0</span>)
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
-        </div>
-    </header>
+    <a class="account-logo" href="index.html">3W Ventures <span>Honey</span></a>
 
     <main class="account-page">
         <div class="account-shell">
@@ -71,7 +30,6 @@
                     <li>Sizes from ⅛ litre to 25 litres</li>
                     <li>Delivery within Lagos State</li>
                 </ul>
-                <a href="home.html">Continue as guest →</a>
             </aside>
 
             <section class="account-card" data-account>
@@ -168,7 +126,7 @@
                         </div>
                         <button type="submit" class="button">Save Changes</button>
                     </form>
-                    <a href="shop.html" class="account-shop">Shop Honey →</a>
+                    <a href="home.html" class="account-shop">Go to the shop →</a>
                     <button type="button" class="account-link" id="logout">Log out</button>
                 </div>
 
@@ -177,37 +135,6 @@
         </div>
     </main>
 
-
-    <!-- SHARED FOOTER: keep identical on every page (styles in footer.css) -->
-    <footer class="hv-footer">
-        <div class="hv-footer-grid">
-            <div>
-                <a class="hv-logo" href="home.html">3W Ventures <span>Honey</span></a>
-                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
-            </div>
-            <div>
-                <h2>Explore</h2>
-                <a href="home.html">Home</a>
-                <a href="shop.html">Shop Honey</a>
-                <a href="about.html">Our Story</a>
-                <a href="home.html#our-process">Our Process</a>
-            </div>
-            <div>
-                <h2>Customer Care</h2>
-                <a href="contact.html">Contact Us</a>
-                <a href="contact.html#faq">FAQs</a>
-                <a href="cart.html">Shopping Cart</a>
-            </div>
-            <div>
-                <h2>Get in Touch</h2>
-                <a href="tel:+2348055181850">08055181850</a>
-                <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a>
-                <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-            </div>
-        </div>
-        <p class="hv-footer-bottom">&copy; 2026 3W Ventures Honey. All rights reserved.</p>
-    </footer>
-<script src="java.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer></script>
     <script src="auth.js" defer></script>
 </body>

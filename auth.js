@@ -18,8 +18,6 @@
         box.dataset.type = type;
     };
 
-    /* "home" means: go to the shop's home page once logged in. */
-    const goHome = new URLSearchParams(location.search).get("next") === "home";
     const welcome = document.querySelector(".hero .actions");
 
     if (!window.supabase) {
@@ -30,6 +28,16 @@
     }
 
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    /* Shop pages are for members: leave if the login is missing or has ended. */
+    if (document.body.hasAttribute("data-members")) {
+        client.auth.getSession().then(({ data }) => {
+            if (!data.session) location.replace("index.html");
+        });
+        client.auth.onAuthStateChange(event => {
+            if (event === "SIGNED_OUT") location.replace("index.html");
+        });
+    }
 
     /* Customers already logged in skip the welcome page. */
     if (welcome) {
@@ -77,11 +85,10 @@
     };
 
     const render = () => {
+
         if (resetting && currentUser) return show("new-password");
 
         if (currentUser) {
-            if (goHome) return location.replace("home.html");
-
             const details = currentUser.user_metadata || {};
             const name = details.full_name || "My Account";
             document.querySelector("#profile-name").textContent = name;
@@ -131,6 +138,7 @@
             password: document.getElementById("login-password").value
         });
         if (error) throw error;
+        location.replace("home.html");
         return "You are logged in.";
     });
 
@@ -149,6 +157,8 @@
             }
         });
         if (error) throw error;
+
+        if (data.session) location.replace("home.html");
 
         return data.session
             ? "Your account is ready."
@@ -203,7 +213,8 @@
 
     document.getElementById("logout").addEventListener("click", async () => {
         const { error } = await client.auth.signOut();
-        message(error ? error.message : "You have logged out.");
+        if (error) return message(error.message, "error");
+        location.replace("index.html");
     });
 
     client.auth.onAuthStateChange((event, session) => {

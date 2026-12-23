@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>
+        /* Members only: send visitors who are not logged in to the welcome page. */
+        if (!localStorage.getItem("sb-xthjfpoarjomjaliftil-auth-token")) {
+            location.replace("index.html");
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Order Successful | 3W Ventures Honey</title>
@@ -611,7 +617,7 @@
     <link rel="stylesheet" href="footer.css">
 </head>
 
-<body>
+<body data-members>
 
     <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
     <div class="announcement-bar">
@@ -1416,5 +1422,7 @@
 
     <script src="java.js" defer></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer></script>
+    <script src="auth.js" defer></script>
 </body>
 </html>

@@ -7,7 +7,6 @@ main .account-aside h1 { color: #fff; font-size: 2.3rem; line-height: 1.2; margi
 .account-aside ul { list-style: none; padding: 0; margin-bottom: 36px; }
 .account-aside li { padding: 9px 0; }
 .account-aside li::before { content: "✓"; color: #e9bc45; font-weight: 800; margin-right: 12px; }
-.account-aside a { color: #f1d477; font-weight: 700; }
 .account-card { padding: 48px clamp(22px, 5vw, 56px); min-width: 0; }
 .account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 30px; border-radius: 999px; background: #f8f0df; }
 .account-tabs button { border: 0; border-radius: 999px; padding: 11px; background: transparent; color: #75685c; font-weight: 800; }
@@ -31,3 +30,9 @@ main .account-aside h1 { color: #fff; font-size: 2.3rem; line-height: 1.2; margi
     .account-aside { order: 2; padding: 34px 24px; }
     main .account-aside h1 { font-size: 1.7rem; }
 }
+
+/* Stand-alone screen: just the logo above the form */
+body { margin: 0; min-height: 100vh; background: #f8f0df; }
+.account-logo { display: block; padding: 28px 20px 0; text-align: center; color: #24170f; font: 700 1.6rem Georgia, "Times New Roman", serif; }
+.account-logo span { color: #a77a13; }
+.account-page { padding-top: 28px; }
