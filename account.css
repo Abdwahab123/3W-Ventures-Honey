@@ -65,3 +65,11 @@ body.signed-in #auth-message { margin: 16px; }
 #address-list { padding: 0; margin-bottom: 24px; }
 .item button { margin-top: 8px; border: 0; background: none; color: #a32d2d; font-weight: 700; }
 .note { margin-top: 18px; color: #75685c; font-size: .88rem; }
+
+/* Google and Apple sign-in */
+.social:not([hidden]) { display: grid; gap: 10px; margin-top: 18px; }
+.social .divider { margin: 0; text-align: center; color: #75685c; font-size: .9rem; }
+.social button[data-provider] { padding: 13px; border: 1px solid #d9ccb4; border-radius: 999px; background: #fff; color: #24170f; font-weight: 800; }
+.social button[data-provider="apple"] { background: #000; border-color: #000; color: #fff; }
+.social button[hidden] { display: none; }
+#code { letter-spacing: .35em; text-align: center; font-size: 1.3rem; }

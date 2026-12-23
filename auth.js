@@ -111,6 +111,33 @@
     let resetting = fromResetLink;
     let currentUser = null;
 
+    /* Back from Google or Apple: go straight into the shop. */
+    let fromSocial = location.hash.includes("provider_token=");
+
+    /* Waiting for an emailed code. Remembered in case the phone reloads the
+       page while the customer is reading their email. */
+    const PENDING = "3w_honey_code";
+    let pending = null;
+    try {
+        pending = JSON.parse(sessionStorage.getItem(PENDING));
+    } catch (error) {
+        console.warn(error);
+    }
+
+    const setPending = next => {
+        pending = next;
+        try {
+            if (next) sessionStorage.setItem(PENDING, JSON.stringify(next));
+            else sessionStorage.removeItem(PENDING);
+        } catch (error) {
+            console.warn(error);
+        }
+    };
+
+    const social = page.querySelector(".social");
+    let providers = [];
+    let currentView = "";
+
     const show = view => {
         page.querySelectorAll("[data-view]").forEach(section => {
             section.hidden = section.dataset.view !== view;
@@ -122,6 +149,12 @@
         page.querySelectorAll(".account-tabs button").forEach(tab => {
             tab.setAttribute("aria-pressed", String(tab.dataset.show === view));
         });
+
+        currentView = view;
+        social.hidden = !providers.length || !["login", "signup"].includes(view);
+        if (view === "code") {
+            document.getElementById("code-email").textContent = pending.email;
+        }
     };
 
     const addressesOf = () =>
@@ -219,6 +252,11 @@
             return show("new-password");
         }
 
+        if (currentUser && fromSocial) {
+            location.replace("home.html");
+            return;
+        }
+
         if (currentUser) {
             const details = currentUser.user_metadata || {};
             const name = details.full_name || "My Account";
@@ -241,6 +279,8 @@
             show("profile");
             return openPanel();
         }
+
+        if (pending) return show("code");
 
         show(location.hash === "#signup" ? "signup" : "login");
     };
@@ -279,6 +319,14 @@
             email: value("login-email"),
             password: document.getElementById("login-password").value
         });
+        if (error && error.code === "email_not_confirmed") {
+            const email = value("login-email");
+            const resent = await client.auth.resend({ type: "signup", email });
+            if (resent.error) throw resent.error;
+            setPending({ email, type: "email" });
+            show("code");
+            return "Please confirm your email first. We sent you a code.";
+        }
         if (error) throw error;
         location.replace("home.html");
         return "You are logged in.";
@@ -300,11 +348,14 @@
         });
         if (error) throw error;
 
-        if (data.session) location.replace("home.html");
+        if (data.session) {
+            location.replace("home.html");
+            return "Your account is ready.";
+        }
 
-        return data.session
-            ? "Your account is ready."
-            : "Check your email for a link to confirm your account.";
+        setPending({ email: value("signup-email"), type: "email" });
+        show("code");
+        return "Check your email for your code. If you already have an account, log in instead.";
     });
 
     handle("forgot-form", async () => {
@@ -313,7 +364,74 @@
             { redirectTo: returnAddress() }
         );
         if (error) throw error;
-        return "If that email has an account, a reset link is on its way.";
+        setPending({ email: value("forgot-email"), type: "recovery" });
+        show("code");
+        return "If that email has an account, a code is on its way.";
+    });
+
+    handle("code-form", async () => {
+        const { email, type } = pending;
+        resetting = type === "recovery";
+        const { error } = await client.auth.verifyOtp({ email, token: value("code"), type });
+        if (error) {
+            resetting = false;
+            throw new Error("That code is wrong or has expired. Check it or ask for a new one.");
+        }
+        setPending(null);
+        if (type === "recovery") {
+            render();
+            return "Code accepted. Choose a new password.";
+        }
+        location.replace("home.html");
+        return "Your account is ready.";
+    });
+
+    document.getElementById("resend").addEventListener("click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        message("Please wait…");
+        const { error } = pending.type === "recovery"
+            ? await client.auth.resetPasswordForEmail(pending.email, { redirectTo: returnAddress() })
+            : await client.auth.resend({ type: "signup", email: pending.email });
+        message(error ? error.message : "A new code is on its way.", error ? "error" : "success");
+        button.disabled = false;
+    });
+
+    document.getElementById("code-back").addEventListener("click", () => {
+        setPending(null);
+        message("");
+        show("login");
+    });
+
+    /* Google and Apple buttons only appear once they are switched on in Supabase. */
+    fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
+        .then(response => response.json())
+        .then(settings => {
+            providers = [...social.querySelectorAll("[data-provider]")]
+                .filter(button => settings.external && settings.external[button.dataset.provider]);
+            providers.forEach(button => { button.hidden = false; });
+            if (currentView) show(currentView);
+        })
+        .catch(error => console.warn(error));
+
+    social.querySelectorAll("[data-provider]").forEach(button => {
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+            setPending(null);
+            const { error } = await client.auth.signInWithOAuth({
+                provider: button.dataset.provider,
+                options: { redirectTo: returnAddress() }
+            });
+            if (error) {
+                button.disabled = false;
+                message(error.message, "error");
+            }
+        });
+    });
+
+    /* A back-button return from Google must not leave the buttons stuck. */
+    window.addEventListener("pageshow", () => {
+        social.querySelectorAll("button").forEach(button => { button.disabled = false; });
     });
 
     handle("password-form", async () => {

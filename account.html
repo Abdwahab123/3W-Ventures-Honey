@@ -41,6 +41,20 @@
 
                 <p id="auth-message" role="status"></p>
 
+                <div data-view="code" hidden>
+                    <h2>Enter your code</h2>
+                    <p class="account-sub">We sent a code to <strong id="code-email"></strong>. Check your spam folder too.</p>
+                    <form id="code-form" method="post">
+                        <div class="form-group">
+                            <label for="code">Code from your email</label>
+                            <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required>
+                        </div>
+                        <button type="submit" class="button">Verify Code</button>
+                    </form>
+                    <button type="button" class="account-link" id="resend">Send a new code</button>
+                    <button type="button" class="account-link" id="code-back">Back to log in</button>
+                </div>
+
                 <div data-view="login" hidden>
                     <h2>Welcome back</h2>
                     <p class="account-sub">Log in to your account.</p>
@@ -88,15 +102,21 @@
 
                 <div data-view="forgot" hidden>
                     <h2>Reset your password</h2>
-                    <p class="account-sub">We will email you a link.</p>
+                    <p class="account-sub">We will email you a code.</p>
                     <form id="forgot-form" method="post">
                         <div class="form-group">
                             <label for="forgot-email">Email address</label>
                             <input type="email" id="forgot-email" autocomplete="email" placeholder="you@example.com" required>
                         </div>
-                        <button type="submit" class="button">Send Reset Link</button>
+                        <button type="submit" class="button">Send Code</button>
                     </form>
                     <button type="button" class="account-link" data-show="login">Back to log in</button>
+                </div>
+
+                <div class="social" hidden>
+                    <p class="divider">or</p>
+                    <button type="button" data-provider="google" hidden>Continue with Google</button>
+                    <button type="button" data-provider="apple" hidden>Continue with Apple</button>
                 </div>
 
                 <div data-view="new-password" hidden>
