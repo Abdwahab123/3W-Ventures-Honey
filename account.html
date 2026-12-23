@@ -112,22 +112,75 @@
                 </div>
 
                 <div data-view="profile" hidden>
-                    <div class="account-avatar" id="profile-initials" aria-hidden="true"></div>
-                    <h2 id="profile-name"></h2>
-                    <p class="account-sub" id="profile-email"></p>
-                    <form id="profile-form" method="post">
-                        <div class="form-group">
-                            <label for="edit-name">Full name</label>
-                            <input type="text" id="edit-name" autocomplete="name" placeholder="Your full name" required>
+                    <div data-panel="menu">
+                    <div class="profile-head">
+                        <div class="account-avatar" id="profile-initials" aria-hidden="true"></div>
+                        <div>
+                            <h2 id="profile-name"></h2>
+                            <p id="profile-email"></p>
                         </div>
-                        <div class="form-group">
-                            <label for="edit-phone">Phone number</label>
-                            <input type="tel" id="edit-phone" autocomplete="tel" placeholder="Your phone number" required>
-                        </div>
-                        <button type="submit" class="button">Save Changes</button>
-                    </form>
-                    <a href="home.html" class="account-shop">Go to the shop →</a>
-                    <button type="button" class="account-link" id="logout">Log out</button>
+                    </div>
+                    <h3>Personal</h3>
+                    <div class="group">
+                        <a class="row" href="#details"><span class="icon" aria-hidden="true">👤</span><span>Profile Details</span><span class="chev" aria-hidden="true">›</span></a>
+                        <a class="row" href="#addresses"><span class="icon" aria-hidden="true">📍</span><span>Delivery Addresses</span><span class="badge" id="address-count" hidden></span><span class="chev" aria-hidden="true">›</span></a>
+                        <a class="row" href="#orders"><span class="icon" aria-hidden="true">🧾</span><span>Order History</span><span class="chev" aria-hidden="true">›</span></a>
+                    </div>
+                    <h3>Shopping</h3>
+                    <div class="group">
+                        <a class="row" href="shop.html"><span class="icon" aria-hidden="true">🍯</span><span>Shop Honey</span><span class="chev" aria-hidden="true">›</span></a>
+                        <a class="row" href="cart.html"><span class="icon" aria-hidden="true">🛒</span><span>My Cart</span><span class="badge" id="bag-count" hidden></span><span class="chev" aria-hidden="true">›</span></a>
+                    </div>
+                    <h3>More</h3>
+                    <div class="group">
+                        <a class="row" href="contact.html#faq"><span class="icon" aria-hidden="true">❓</span><span>FAQs</span><span class="chev" aria-hidden="true">›</span></a>
+                        <a class="row" href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">💬</span><span>Get Help on WhatsApp</span><span class="chev" aria-hidden="true">›</span></a>
+                        <a class="row" href="about.html"><span class="icon" aria-hidden="true">🐝</span><span>Our Story</span><span class="chev" aria-hidden="true">›</span></a>
+                    </div>
+                    <button type="button" class="logout" id="logout">Log out</button>
+                    </div>
+                    <div class="panel" data-panel="details" hidden>
+                        <a class="back" href="#menu">‹ Back</a>
+                        <h2>Profile Details</h2>
+                        <form id="profile-form" method="post">
+                            <div class="form-group">
+                                <label for="edit-name">Full name</label>
+                                <input type="text" id="edit-name" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-phone">Phone number</label>
+                                <input type="tel" id="edit-phone" autocomplete="tel" required>
+                            </div>
+                            <button type="submit" class="button">Save Changes</button>
+                        </form>
+                        <a class="account-link" href="#password">Change password</a>
+                    </div>
+                    <div class="panel" data-panel="addresses" hidden>
+                        <a class="back" href="#menu">‹ Back</a>
+                        <h2>Delivery Addresses</h2>
+                        <ul id="address-list"></ul>
+                        <form id="address-form" method="post">
+                            <div class="form-group">
+                                <label for="address-label">Name this address (Home, Office)</label>
+                                <input type="text" id="address-label" autocomplete="off" maxlength="30" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-street">Street address</label>
+                                <input type="text" id="address-street" autocomplete="street-address" maxlength="150" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-area">Area in Lagos</label>
+                                <input type="text" id="address-area" autocomplete="off" maxlength="60" required>
+                            </div>
+                            <button type="submit" class="button">Add Address</button>
+                        </form>
+                    </div>
+                    <div class="panel" data-panel="orders" hidden>
+                        <a class="back" href="#menu">‹ Back</a>
+                        <h2>Order History</h2>
+                        <div id="order-list"></div>
+                        <p class="note">Payment is confirmed by our team. Questions? Message us on WhatsApp.</p>
+                    </div>
                 </div>
 
             </section>

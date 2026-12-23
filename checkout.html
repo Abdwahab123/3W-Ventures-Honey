@@ -235,6 +235,7 @@
                 formData.append("Payment status", details.paymentStatus);
                 formData.append("Honey subtotal (NGN)", subtotal.toFixed(2));
                 formData.append("Order items", details.itemSummary);
+                formData.append("Delivery address (saved on account)", form.dataset.address || "Not saved");
                 formData.append("_subject", "3W Ventures Honey checkout — " + details.orderReference);
 
                 const result = await fetch(FORM_ENDPOINT, {
@@ -322,6 +323,17 @@
                                 return;
                             }
 
+                            const historySaved = window.HoneyAccount
+                                ? window.HoneyAccount.saveOrder({
+                                    reference: transactionReference,
+                                    total: subtotal,
+                                    items: items.map(item => ({
+                                        size: item.size,
+                                        quantity: Number(item.quantity) || 1
+                                    }))
+                                })
+                                : Promise.resolve();
+
                             sendOrderToFormspree({
                                 name: name,
                                 email: email,
@@ -332,8 +344,10 @@
                                 itemSummary: itemSummary
                             }).then(function () {
                                 /* Clear only after the callback and order notification succeed. */
-                                HoneyShop.clearCart();
-                                window.location.href = "success.html";
+                                return historySaved.then(function () {
+                                    HoneyShop.clearCart();
+                                    window.location.href = "success.html";
+                                });
                             }).catch(function (error) {
                                 console.error("Formspree submission error:", error);
                                 alert("Paystack returned a reference, but we could not send the order details. Your cart has been kept. Save your Paystack reference and contact us.");

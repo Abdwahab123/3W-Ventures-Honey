@@ -46,6 +46,43 @@
         });
     }
 
+    /* Bottom tab bar, like a phone app. */
+    const addTabBar = () => {
+        if (document.querySelector(".tabbar") ||
+            !document.querySelector('link[href="polish.css"]')) return;
+
+        const here = location.pathname.split("/").pop();
+        const bar = document.createElement("nav");
+        bar.className = "tabbar";
+        bar.setAttribute("aria-label", "Quick links");
+        bar.innerHTML = [
+            ["home.html", "🏠", "Home"],
+            ["shop.html", "🍯", "Shop"],
+            ["cart.html", "🛒", "Cart"],
+            ["contact.html", "🎧", "Support"],
+            ["account.html", "👤", "Profile"]
+        ].map(([href, icon, label]) =>
+            `<a href="${href}"${href === here ? ' aria-current="page"' : ""}><span aria-hidden="true">${icon}</span>${label}</a>`
+        ).join("");
+        document.body.appendChild(bar);
+    };
+
+    if (document.body.hasAttribute("data-members")) addTabBar();
+
+    /* Order history: keep a copy of each order for the customer. */
+    window.HoneyAccount = {
+        saveOrder(order) {
+            const save = client.from("orders").insert(order)
+                .then(({ error }) => {
+                    if (error) console.warn("Order history not saved:", error.message);
+                })
+                .catch(error => console.warn("Order history not saved:", error));
+
+            /* Never hold up the customer for more than a few seconds. */
+            return Promise.race([save, new Promise(done => setTimeout(done, 5000))]);
+        }
+    };
+
     /* Fill in the checkout form for a customer who is logged in. */
     if (checkout) {
         client.auth.getSession().then(({ data }) => {
@@ -53,6 +90,9 @@
             if (!user) return;
 
             const details = user.user_metadata || {};
+            const address = (details.addresses || [])[0];
+            if (address) checkout.dataset.address = `${address.street}, ${address.area}`;
+
             const values = {
                 "full-name": details.full_name,
                 "email": user.email,
@@ -84,9 +124,100 @@
         });
     };
 
+    const addressesOf = () =>
+        (currentUser && currentUser.user_metadata.addresses) || [];
+
+    const element = (tag, text, className) => {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        if (className) node.className = className;
+        return node;
+    };
+
+    const badge = (id, count) => {
+        const node = document.getElementById(id);
+        node.textContent = count;
+        node.hidden = !count;
+    };
+
+    const saveAddresses = async addresses => {
+        const { data, error } = await client.auth.updateUser({ data: { addresses } });
+        if (error) throw error;
+        currentUser = data.user;
+        renderAddresses();
+    };
+
+    const renderAddresses = () => {
+        const list = document.getElementById("address-list");
+        const addresses = addressesOf();
+        badge("address-count", addresses.length);
+        list.replaceChildren(...addresses.map((address, index) => {
+            const item = element("li", "", "item");
+            const remove = element("button", "Remove");
+            remove.type = "button";
+            remove.addEventListener("click", () => {
+                remove.disabled = true;
+                saveAddresses(addressesOf().filter((_, i) => i !== index))
+                    .catch(error => message(error.message, "error"));
+            });
+            item.append(
+                element("strong", address.label),
+                element("p", `${address.street}, ${address.area}`),
+                remove
+            );
+            return item;
+        }));
+    };
+
+    const loadOrders = async () => {
+        const list = document.getElementById("order-list");
+        list.replaceChildren(element("p", "Loading your orders…"));
+
+        const { data, error } = await client.from("orders")
+            .select("reference, items, total, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            list.replaceChildren(element("p", "Order history is not available right now."));
+            return;
+        }
+
+        if (!data.length) {
+            list.replaceChildren(element("p", "You have no orders yet."));
+            return;
+        }
+
+        list.replaceChildren(...data.map(order => {
+            const card = element("article", "", "item");
+            const date = new Date(order.created_at).toLocaleDateString("en-NG", { dateStyle: "medium" });
+            const items = order.items.map(i => `${i.size} × ${i.quantity}`).join(", ");
+            card.append(
+                element("strong", `₦${Number(order.total).toLocaleString("en-NG")}`),
+                element("p", items),
+                element("p", `${date} · Ref: ${order.reference}`, "note")
+            );
+            return card;
+        }));
+    };
+
+    /* Which part of the profile is open: the menu or one of its pages. */
+    const openPanel = () => {
+        const wanted = location.hash.slice(1);
+        const panels = [...page.querySelectorAll("[data-panel]")];
+        const name = panels.some(p => p.dataset.panel === wanted) ? wanted : "menu";
+        panels.forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
+        if (name === "orders") loadOrders();
+    };
+
     const render = () => {
 
-        if (resetting && currentUser) return show("new-password");
+        const signedIn = Boolean(currentUser) && !resetting;
+        document.body.classList.toggle("signed-in", signedIn);
+        if (signedIn) addTabBar();
+
+        if (currentUser && (resetting || location.hash === "#password")) {
+            return show("new-password");
+        }
 
         if (currentUser) {
             const details = currentUser.user_metadata || {};
@@ -97,7 +228,18 @@
                 name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
             document.getElementById("edit-name").value = details.full_name || "";
             document.getElementById("edit-phone").value = details.phone || "";
-            return show("profile");
+            renderAddresses();
+
+            let cart = [];
+            try {
+                cart = JSON.parse(localStorage.getItem("3w_honey_cart")) || [];
+            } catch (error) {
+                console.warn(error);
+            }
+            badge("bag-count", cart.reduce((sum, i) => sum + Number(i.quantity || 0), 0));
+
+            show("profile");
+            return openPanel();
         }
 
         show(location.hash === "#signup" ? "signup" : "login");
@@ -180,6 +322,7 @@
         });
         if (error) throw error;
         resetting = false;
+        history.replaceState(null, "", location.pathname);
         render();
         return "Your password has been changed.";
     });
@@ -193,6 +336,23 @@
         render();
         return "Your details have been saved.";
     }, true);
+
+    handle("address-form", async () => {
+        if (addressesOf().length >= 5) {
+            throw new Error("You can save up to 5 addresses. Remove one first.");
+        }
+        await saveAddresses([...addressesOf(), {
+            label: value("address-label"),
+            street: value("address-street"),
+            area: value("address-area")
+        }]);
+        return "Address saved.";
+    });
+
+    window.addEventListener("hashchange", () => {
+        message("");
+        if (currentUser) render();
+    });
 
     page.querySelectorAll("[data-toggle]").forEach(button => {
         button.addEventListener("click", () => {
