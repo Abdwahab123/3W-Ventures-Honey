@@ -90,13 +90,3 @@ main .about-contact h2 { color: #fff; }
     body .shop-product-grid#shop-products,
     body .honey-collection .product-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-/* ---------- Account ---------- */
-.account-card { width: min(460px, calc(100% - 32px)); margin: 48px auto 72px; padding: 32px; background: #fff; border: 1px solid #eadfca; border-radius: 16px; box-shadow: 0 12px 32px rgba(36,23,15,.08); }
-.account-card h2 { font-size: 1.7rem; margin-bottom: 22px; text-align: center; }
-.account-card .button { width: 100%; }
-.account-card .account-link { display: block; margin: 16px auto 0; padding: 0; border: 0; background: none; color: #8a6410; font-weight: 700; }
-.account-details { margin-bottom: 24px; }
-.account-details dt { color: #75685c; font-size: .82rem; }
-.account-details dd { font-weight: 700; margin-bottom: 14px; overflow-wrap: anywhere; }
-#auth-message { margin-top: 18px; text-align: center; font-weight: 700; }

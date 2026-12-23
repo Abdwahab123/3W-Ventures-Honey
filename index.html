@@ -1,488 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>3W Ventures Honey | Nature's Liquid Gold</title>
-
-    <meta name="description"
-        content="Discover 3W Ventures Honey. Explore our honey collection, choose your preferred quantity, and arrange delivery within Lagos State.">
-
-    <meta name="theme-color" content="#f8f4eb">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="header.css">
-    <link rel="stylesheet" href="footer.css">
-    <link rel="stylesheet" href="polish.css">
+    <title>Welcome to 3W Ventures Honey</title>
+    <meta name="description" content="3W Ventures Honey, Nature's Liquid Gold. Sizes from ⅛ litre to 25 litres, delivered within Lagos State.">
+    <script>
+        /* Email links that land here are passed on to the account page. */
+        if (/type=recovery|error_description/.test(location.hash)) {
+            location.replace("account.html" + location.hash);
+        }
+    </script>
+    <link rel="stylesheet" href="welcome.css">
 </head>
-
 <body>
 
-    <!-- SHARED HEADER: keep identical on every page (styles in css/header.css) -->
-    <div class="announcement-bar">
-        Nature's Liquid Gold <span aria-hidden="true">✦</span>
-        Delivery within Lagos State
-    </div>
+    <header class="hero">
+        <div class="wrap">
+            <p class="logo">3W Ventures <span>Honey</span></p>
 
-    <header class="site-header">
-        <div class="shop-header-inner">
+            <div class="hero-grid">
+                <div>
+                    <p class="kicker">Nature's Liquid Gold</p>
+                    <h1>Welcome to <em>3W Ventures</em></h1>
+                    <p class="lead">Golden honey for your table, your family and your business, in sizes from ⅛ litre to 25 litres.</p>
 
-            <a href="index.html" class="site-logo" aria-label="3W Ventures Honey home">
-                3W Ventures <span>Honey</span>
-                <small>Nature's Liquid Gold</small>
-            </a>
+                    <div class="actions">
+                        <a class="btn gold" href="account.html?next=home#signup">Create Account</a>
+                        <a class="btn outline" href="account.html?next=home#login">Log In</a>
+                    </div>
 
-            <button
-                class="shop-menu-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="shop-navigation"
-                aria-label="Open navigation menu">
-                ☰
-            </button>
+                    <a class="guest" href="home.html">Browse as guest →</a>
+                </div>
 
-            <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
-                <ul>
-                    <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">Our Story</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="account.html">Account</a></li>
-                    <li>
-                        <a href="cart.html" class="shop-cart-link">
-                            Cart 🛒 (<span data-cart-count>0</span>)
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
+                <img class="hero-photo" src="https://i.ibb.co/DDKwvQT6/download.jpg" alt="A jar of golden honey">
+            </div>
         </div>
     </header>
 
     <main>
+        <section class="wrap block">
+            <h2>A size for every home</h2>
+            <p class="sub">₦10,000 per litre, from a little jar to a bulk order.</p>
 
-        <!-- HERO SECTION -->
-        <section class="hero-section">
-
-            <div class="hero-content">
-
-                <p class="section-eyebrow">
-                    A GOLDEN TOUCH OF NATURE
-                </p>
-
-                <h1>
-                    Nature's Golden Treasure,
-                    <span>Made for Your Table.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Welcome to 3W Ventures Honey, where every jar brings
-                    a little golden goodness to your everyday moments.
-                    Discover our collection, explore our available sizes,
-                    and find the perfect quantity for your home or business.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="shop.html" class="primary-button">
-                        Explore Our Honey
-                    </a>
-
-                    <a href="about.html" class="secondary-button">
-                        Discover Our Story
-                    </a>
-
-                </div>
-            </div>
-
-
-            <!-- HERO IMAGE -->
-            <div class="hero-image">
-    <img
-        src="https://i.ibb.co/DDKwvQT6/download.jpg"
-        alt="A beautifully presented jar of golden honey with honeycomb"
-        width="600"
-        height="500"
-        class="hero-image-photo"
-    >
-</div>
-        </section>
-
-
-        <!-- BRAND HIGHLIGHTS -->
-        <section class="brand-highlights" aria-label="Our highlights">
-
-            <div class="highlight-item">
-                <span class="highlight-symbol" aria-hidden="true">✧</span>
-                <h2>Honey for Every Need</h2>
-                <p>Explore different quantities to suit your needs.</p>
-            </div>
-
-            <div class="highlight-item">
-                <span class="highlight-symbol" aria-hidden="true">❋</span>
-                <h2>Simple Ordering</h2>
-                <p>Choose your preferred size and order with ease.</p>
-            </div>
-
-            <div class="highlight-item">
-                <span class="highlight-symbol" aria-hidden="true">⌖</span>
-                <h2>Lagos Delivery</h2>
-                <p>Delivery arrangements available within Lagos State.</p>
-            </div>
-
-        </section>
-
-
-        <!-- FEATURED HONEY COLLECTION -->
-        <section class="honey-collection" id="our-honey">
-
-            <div class="section-heading">
-
-                <p class="section-eyebrow">
-                    THE 3W COLLECTION
-                </p>
-
-                <h2>Find Your Perfect Jar</h2>
-
-                <p>
-                    From smaller everyday quantities to larger orders,
-                    discover the size that works best for you.
-                </p>
-
-            </div>
-
-
-            <div class="product-grid">
-
-                <!-- PRODUCT 1: 1/8 LITRE -->
-                <article class="product-card">
-
-                    <a href="shop.html" class="product-image-link">
-
-
-                        <img
-                            src="https://i.ibb.co/JRM8fcsT/127-EA885-6-E93-4-C2-A-AC1-A-484815-C1-A9-A3.png"
-                            alt="Small container of honey"
-                            class="product-image">
-
-                    </a>
-
-                    <div class="product-information">
-
-                        <p class="product-category">A LITTLE GOLDEN GOODNESS</p>
-
-                        <h3>⅛ Litre Honey</h3>
-
-                        <p class="product-description">
-                            A convenient smaller quantity for personal use
-                            or for keeping a little honey close at hand.
-                        </p>
-
-                        <p class="product-price">₦1,250</p>
-
-                        <a
-                            href="shop.html"
-                            class="product-button">
-                            Explore Product
-                        </a>
-
-                    </div>
-
+            <div class="jars">
+                <article>
+                    <img src="https://i.ibb.co/JRM8fcsT/127-EA885-6-E93-4-C2-A-AC1-A-484815-C1-A9-A3.png" alt="⅛ Litre of 3W Ventures honey">
+                    <h3>⅛ Litre</h3>
+                    <p>₦1,250</p>
                 </article>
-
-
-                <!-- PRODUCT 2: 1/4 LITRE -->
-                <article class="product-card">
-
-                    <a href="shop.html" class="product-image-link">
-
-
-                        <img
-                            src="https://i.ibb.co/cc3QNKNG/F1-A08872-77-EF-4-EB9-AA9-F-56-AAE7-B7-B4-CE.png"
-                            alt="Quarter-litre container of honey"
-                            class="product-image">
-
-                    </a>
-
-                    <div class="product-information">
-
-                        <p class="product-category">AN EVERYDAY FAVOURITE</p>
-
-                        <h3>¼ Litre Honey</h3>
-
-                        <p class="product-description">
-                            A practical size for your kitchen, breakfast table,
-                            and everyday honey needs.
-                        </p>
-
-                        <p class="product-price">₦2,500</p>
-
-                        <a
-                            href="shop.html"
-                            class="product-button">
-                            Explore Product
-                        </a>
-
-                    </div>
-
+                <article>
+                    <img src="https://i.ibb.co/cc3QNKNG/F1-A08872-77-EF-4-EB9-AA9-F-56-AAE7-B7-B4-CE.png" alt="¼ Litre of 3W Ventures honey">
+                    <h3>¼ Litre</h3>
+                    <p>₦2,500</p>
                 </article>
-
-
-                <!-- PRODUCT 3: 1/2 LITRE -->
-                <article class="product-card">
-
-                    <a href="shop.html" class="product-image-link">
-
-
-                        <img
-                            src="https://i.ibb.co/5Xffsqnz/CD44-A8-CD-DB54-4-F91-AD48-9-CA750-DBF141.png"
-                            alt="Half-litre container of honey"
-                            class="product-image">
-
-                    </a>
-
-                    <div class="product-information">
-
-                        <p class="product-category">MORE TO ENJOY</p>
-
-                        <h3>½ Litre Honey</h3>
-
-                        <p class="product-description">
-                            A larger quantity for households and customers
-                            who prefer to order more at a time.
-                        </p>
-
-                        <p class="product-price">₦5,000</p>
-
-                        <a
-                            href="shop.html"
-                            class="product-button">
-                            Explore Product
-                        </a>
-
-                    </div>
-
+                <article>
+                    <img src="https://i.ibb.co/5Xffsqnz/CD44-A8-CD-DB54-4-F91-AD48-9-CA750-DBF141.png" alt="½ Litre of 3W Ventures honey">
+                    <h3>½ Litre</h3>
+                    <p>₦5,000</p>
                 </article>
-
+                <article>
+                    <img src="https://i.ibb.co/BK4sY8JP/DB82-A609-D0-A2-45-F8-A773-02-E5-F6-EA4-B5-C.png" alt="1 Litre of 3W Ventures honey">
+                    <h3>1 Litre</h3>
+                    <p>₦10,000</p>
+                </article>
             </div>
-
-
-            <div class="collection-footer">
-
-                <p>
-                    Looking for a different quantity?
-                    Our collection includes sizes from ⅛ litre to 25 litres.
-                </p>
-
-                <a href="shop.html" class="primary-button">
-                    View All Honey Sizes
-                </a>
-
-            </div>
-
         </section>
 
-
-        <!-- OUR PROCESS -->
-        <section class="our-process" id="our-process">
-
-            <div class="process-container">
-
-                <div class="section-heading">
-
-                    <p class="section-eyebrow">
-                        FROM SOURCE TO YOUR DOOR
-                    </p>
-
-                    <h2>A Thoughtful Way to Order Honey</h2>
-
-                    <p>
-                        We want every step of ordering from 3W Ventures Honey
-                        to be clear, convenient, and straightforward.
-                    </p>
-
-                </div>
-
-
-                <div class="process-grid">
-
-                    <article class="process-card">
-
-                        <span class="process-number">01</span>
-
-                        <h3>Explore the Collection</h3>
-
-                        <p>
-                            Browse our available honey sizes and choose
-                            the quantity that best suits your needs.
-                        </p>
-
-                    </article>
-
-
-                    <article class="process-card">
-
-                        <span class="process-number">02</span>
-
-                        <h3>Place Your Order</h3>
-
-                        <p>
-                            Add your preferred quantities to your cart and pay securely with Paystack.
-                        </p>
-
-                    </article>
-
-
-                    <article class="process-card">
-
-                        <span class="process-number">03</span>
-
-                        <h3>Arrange Delivery</h3>
-
-                        <p>
-                            After payment, message us on WhatsApp to agree your delivery or pickup and any delivery fee.
-                        </p>
-
-                    </article>
-
-                </div>
-
+        <section class="band">
+            <div class="wrap perks">
+                <div><h3>Up to 25 litres</h3><p>Order for your kitchen, your shop or your event.</p></div>
+                <div><h3>Lagos delivery</h3><p>Delivery or pickup is arranged with you after payment. Delivery fees are extra.</p></div>
+                <div><h3>Pay online</h3><p>Check out securely with Paystack.</p></div>
             </div>
-
         </section>
 
-
-        <!-- OUR STORY -->
-        <section class="our-story" id="our-story">
-
-            <div class="story-image">
-
-
-                <img
-                    src="https://i.ibb.co/QjPxBV9q/download-1.jpg"
-                    alt="A beekeeper carefully inspecting a honeycomb">
-
-            </div>
-
-
-            <div class="story-content">
-
-                <p class="section-eyebrow">
-                    THE STORY BEHIND THE BRAND
-                </p>
-
-                <h2>A Little More About 3W Ventures Honey</h2>
-
-                <p>
-                    At 3W Ventures Honey, we believe shopping for honey
-                    should feel simple and enjoyable. We bring our products
-                    together in one place so customers can explore available
-                    quantities and choose what works for them.
-                </p>
-
-                <p>
-                    Whether you are ordering for your household, purchasing
-                    for someone special, or buying in larger quantities,
-                    we aim to make the experience convenient from selection
-                    through delivery arrangements.
-                </p>
-
-                <p>
-                    Our focus is on clear product information, straightforward
-                    ordering, and attentive customer service.
-                </p>
-
-                <a href="about.html" class="primary-button">
-                    Read Our Story
-                </a>
-
-            </div>
-
+        <section class="wrap block join">
+            <h2>Join 3W Ventures</h2>
+            <p class="sub">Create a free account and your details are filled in for you at checkout.</p>
+            <a class="btn gold" href="account.html?next=home#signup">Create Account</a>
         </section>
-
-
-        <!-- DELIVERY CALL TO ACTION -->
-        <section class="delivery-section">
-
-            <div class="delivery-content">
-
-                <p class="section-eyebrow">
-                    YOUR NEXT ORDER STARTS HERE
-                </p>
-
-                <h2>Bring a Little Golden Goodness Home.</h2>
-
-                <p>
-                    Explore our honey collection, select your preferred
-                    quantity, and arrange delivery within Lagos State.
-                    Delivery or pickup is arranged with you after payment.
-                </p>
-
-                <a href="shop.html" class="primary-button">
-                    Shop 3W Ventures Honey
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- CUSTOMER SERVICE -->
-        <section class="customer-service">
-
-            <div class="customer-service-content">
-
-                <h2>We're Here to Help</h2>
-
-                <p>
-                    Have a question about our available sizes, your order,
-                    or delivery arrangements? Visit our contact page
-                    to get in touch.
-                </p>
-
-                <a href="contact.html" class="secondary-button">
-                    Contact Our Team
-                </a>
-
-            </div>
-
-        </section>
-
     </main>
 
-
-    <!-- SHARED FOOTER: keep identical on every page (styles in footer.css) -->
-    <footer class="hv-footer">
-        <div class="hv-footer-grid">
-            <div>
-                <a class="hv-logo" href="index.html">3W Ventures <span>Honey</span></a>
-                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
-            </div>
-            <div>
-                <h2>Explore</h2>
-                <a href="index.html">Home</a>
-                <a href="shop.html">Shop Honey</a>
-                <a href="about.html">Our Story</a>
-                <a href="index.html#our-process">Our Process</a>
-            </div>
-            <div>
-                <h2>Customer Care</h2>
-                <a href="contact.html">Contact Us</a>
-                <a href="contact.html#faq">FAQs</a>
-                <a href="cart.html">Shopping Cart</a>
-            </div>
-            <div>
-                <h2>Get in Touch</h2>
-                <a href="tel:+2348055181850">08055181850</a>
-                <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a>
-                <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-            </div>
-        </div>
-        <p class="hv-footer-bottom">&copy; 2026 3W Ventures Honey. All rights reserved.</p>
+    <footer>
+        <p>&copy; 2026 3W Ventures Honey · <a href="tel:+2348055181850">08055181850</a> · <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
     </footer>
 
-    <script src="java.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer></script>
+    <script src="auth.js" defer></script>
 </body>
-
 </html>

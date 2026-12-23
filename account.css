@@ -1,0 +1,33 @@
+/* Account page */
+.account-page { padding: 48px 20px 72px; background: #f8f0df; }
+.account-shell { width: min(1040px, 100%); margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 22px 55px rgba(36,23,15,.16); }
+.account-aside { padding: 56px 42px; background: radial-gradient(circle at 80% 15%, #7a4e19, #24170f 65%); color: #e9dac4; }
+.account-kicker { color: #f1d477; font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+main .account-aside h1 { color: #fff; font-size: 2.3rem; line-height: 1.2; margin: 14px 0 28px; }
+.account-aside ul { list-style: none; padding: 0; margin-bottom: 36px; }
+.account-aside li { padding: 9px 0; }
+.account-aside li::before { content: "✓"; color: #e9bc45; font-weight: 800; margin-right: 12px; }
+.account-aside a { color: #f1d477; font-weight: 700; }
+.account-card { padding: 48px clamp(22px, 5vw, 56px); min-width: 0; }
+.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 30px; border-radius: 999px; background: #f8f0df; }
+.account-tabs button { border: 0; border-radius: 999px; padding: 11px; background: transparent; color: #75685c; font-weight: 800; }
+.account-tabs button[aria-pressed="true"] { background: #24170f; color: #fff; }
+.account-card h2 { font-size: 1.8rem; margin-bottom: 4px; }
+.account-sub { color: #75685c; margin-bottom: 24px; overflow-wrap: anywhere; }
+.account-card .button { width: 100%; }
+.account-card .account-link { display: block; margin: 16px auto 0; padding: 0; border: 0; background: none; color: #8a6410; font-weight: 700; }
+.password { position: relative; }
+.account-card .password input { padding-right: 70px; }
+.password button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: #8a6410; font-weight: 800; font-size: .82rem; }
+#auth-message:empty { display: none; }
+#auth-message { padding: 12px 16px; margin-bottom: 20px; border-radius: 10px; background: #fff6db; font-weight: 700; }
+#auth-message[data-type="error"] { background: #fdecec; color: #9b2424; }
+#auth-message[data-type="success"] { background: #eaf7ee; color: #1f6a3d; }
+.account-avatar { display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 16px; border-radius: 50%; background: #d4a72c; color: #24170f; font: 700 1.7rem Georgia, serif; }
+.account-shop { display: block; margin-top: 18px; text-align: center; color: #24170f; font-weight: 800; }
+@media (max-width: 800px) {
+    .account-page { padding: 20px 12px 48px; }
+    .account-shell { grid-template-columns: minmax(0, 1fr); }
+    .account-aside { order: 2; padding: 34px 24px; }
+    main .account-aside h1 { font-size: 1.7rem; }
+}

@@ -11,10 +11,16 @@
     const linkError = new URLSearchParams(location.hash.slice(1)).get("error_description");
     const fromResetLink = location.hash.includes("type=recovery");
 
-    const message = text => {
+    const message = (text, type = "") => {
         const box = document.querySelector("#auth-message");
-        if (box) box.textContent = text;
+        if (!box) return;
+        box.textContent = text;
+        box.dataset.type = type;
     };
+
+    /* "home" means: go to the shop's home page once logged in. */
+    const goHome = new URLSearchParams(location.search).get("next") === "home";
+    const welcome = document.querySelector(".hero .actions");
 
     if (!window.supabase) {
         message("Accounts could not load. Check your internet connection and refresh.");
@@ -24,6 +30,13 @@
     }
 
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    /* Customers already logged in skip the welcome page. */
+    if (welcome) {
+        client.auth.getSession().then(({ data }) => {
+            if (data.session) location.replace("home.html");
+        });
+    }
 
     /* Fill in the checkout form for a customer who is logged in. */
     if (checkout) {
@@ -54,16 +67,29 @@
         page.querySelectorAll("[data-view]").forEach(section => {
             section.hidden = section.dataset.view !== view;
         });
+
+        page.querySelector(".account-tabs").hidden =
+            !["login", "signup"].includes(view);
+
+        page.querySelectorAll(".account-tabs button").forEach(tab => {
+            tab.setAttribute("aria-pressed", String(tab.dataset.show === view));
+        });
     };
 
     const render = () => {
         if (resetting && currentUser) return show("new-password");
 
         if (currentUser) {
+            if (goHome) return location.replace("home.html");
+
             const details = currentUser.user_metadata || {};
-            document.querySelector("#profile-name").textContent = details.full_name || "Not added";
+            const name = details.full_name || "My Account";
+            document.querySelector("#profile-name").textContent = name;
             document.querySelector("#profile-email").textContent = currentUser.email;
-            document.querySelector("#profile-phone").textContent = details.phone || "Not added";
+            document.querySelector("#profile-initials").textContent =
+                name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+            document.getElementById("edit-name").value = details.full_name || "";
+            document.getElementById("edit-phone").value = details.phone || "";
             return show("profile");
         }
 
@@ -78,7 +104,7 @@
 
     const value = id => document.getElementById(id).value.trim();
 
-    const handle = (formId, action) => {
+    const handle = (formId, action, keepValues = false) => {
         const form = document.getElementById(formId);
 
         form.addEventListener("submit", async event => {
@@ -89,10 +115,10 @@
 
             try {
                 const text = await action();
-                form.reset();
-                message(text);
+                if (!keepValues) form.reset();
+                message(text, "success");
             } catch (error) {
-                message(error.message || "Something went wrong. Please try again.");
+                message(error.message || "Something went wrong. Please try again.", "error");
             }
 
             button.disabled = false;
@@ -109,6 +135,11 @@
     });
 
     handle("signup-form", async () => {
+        if (document.getElementById("signup-password").value !==
+            document.getElementById("signup-confirm").value) {
+            throw new Error("The two passwords do not match.");
+        }
+
         const { data, error } = await client.auth.signUp({
             email: value("signup-email"),
             password: document.getElementById("signup-password").value,
@@ -143,6 +174,26 @@
         return "Your password has been changed.";
     });
 
+    handle("profile-form", async () => {
+        const { data, error } = await client.auth.updateUser({
+            data: { full_name: value("edit-name"), phone: value("edit-phone") }
+        });
+        if (error) throw error;
+        currentUser = data.user;
+        render();
+        return "Your details have been saved.";
+    }, true);
+
+    page.querySelectorAll("[data-toggle]").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(button.dataset.toggle);
+            const reveal = input.type === "password";
+            input.type = reveal ? "text" : "password";
+            button.textContent = reveal ? "Hide" : "Show";
+            button.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+        });
+    });
+
     page.querySelectorAll("[data-show]").forEach(button => {
         button.addEventListener("click", () => {
             message("");
@@ -164,5 +215,5 @@
         if (changed) render();
     });
 
-    if (linkError) message(linkError);
+    if (linkError) message(linkError, "error");
 })();
