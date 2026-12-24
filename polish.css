@@ -107,3 +107,39 @@ body[data-members] .tabbar { display: none; }
 @media (max-width: 768px) {
     body[data-members] #honey-toast { bottom: 190px !important; }
 }
+
+/* Business name on one line on phones */
+@media (max-width: 520px) {
+    .site-header .site-logo { white-space: nowrap; font-size: 1.15rem; }
+}
+
+/* Phones: compact shop list, photo beside the details */
+@media (max-width: 520px) {
+    body .shop-product-grid#shop-products { gap: 14px; }
+    #shop-products .shop-product-card:not([hidden]) { display: grid; grid-template-columns: 116px minmax(0, 1fr); }
+    #shop-products .shop-product-image { height: 100%; min-height: 0; aspect-ratio: auto; }
+    #shop-products .shop-product-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #shop-products .shop-product-image > :not(img) { display: none; }
+    #shop-products .shop-product-details { padding: 14px; }
+    #shop-products .shop-product-details h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    #shop-products .shop-product-details p { margin-bottom: 8px; font-size: .9rem; }
+    #shop-products .shop-product-tag { font-size: .66rem; margin-bottom: 4px; }
+}
+
+/* Gentle fade as each page opens */
+@media (prefers-reduced-motion: no-preference) {
+    main { animation: page-in .45s ease-out; }
+    @keyframes page-in { from { opacity: 0; } }
+}
+
+/* Line icons */
+.line-icon { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 520px) {
+    body .site-header .site-logo span { display: inline; }
+    body .site-header .site-logo small { display: block; }
+}
+
+@media (max-width: 520px) {
+    body header.site-header .site-logo { display: block; }
+}
