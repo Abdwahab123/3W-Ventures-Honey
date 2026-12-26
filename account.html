@@ -210,11 +210,40 @@
                             <button type="submit" class="button">Add Address</button>
                         </form>
                     </div>
-                    <div class="panel" data-panel="orders" hidden>
-                        <a class="back" href="#menu">‹ Back</a>
-                        <h2>Order History</h2>
-                        <div id="order-list"></div>
-                        <p class="note">Payment is confirmed by our team. Questions? Message us on WhatsApp.</p>
+                    <div class="panel orders" data-panel="orders" hidden>
+                        <nav class="orders-nav" aria-label="Main navigation">
+                            <a class="brand" href="home.html">3W Ventures <span>Honey</span></a>
+                            <a href="home.html">Home</a><a href="shop.html">Shop</a><a href="about.html">Our Story</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a>
+                            <a class="me" href="#menu">Profile</a>
+                        </nav>
+                        <div class="orders-title">
+                            <a class="back" href="#menu" aria-label="Back to profile">←</a>
+                            <h2>Order history</h2>
+                        </div>
+                        <div class="orders-body">
+                            <div class="orders-tabs">
+                                <button type="button" data-order-tab="orders" aria-pressed="true">Past Orders</button>
+                                <button type="button" data-order-tab="items" aria-pressed="false">Past Items</button>
+                            </div>
+                            <div class="orders-filters">
+                                <select id="order-period" aria-label="Date range">
+                                    <option value="0">All dates</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="182">Last 6 months</option>
+                                    <option value="365">Last 12 months</option>
+                                </select>
+                                <select id="order-status" aria-label="Order status">
+                                    <option value="">All statuses</option>
+                                    <option>New</option>
+                                    <option>Preparing</option>
+                                    <option>Out for delivery</option>
+                                    <option>Delivered</option>
+                                    <option>Cancelled</option>
+                                </select>
+                            </div>
+                            <div id="order-list"></div>
+                            <p class="note">Payment is confirmed by our team. Questions? Message us on WhatsApp.</p>
+                        </div>
                     </div>
                 </div>
 

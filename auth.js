@@ -225,9 +225,183 @@
         }));
     };
 
+    const HONEY_IMAGES = {
+        "⅛ Litre": "https://i.ibb.co/JRM8fcsT/127-EA885-6-E93-4-C2-A-AC1-A-484815-C1-A9-A3.png",
+        "¼ Litre": "https://i.ibb.co/cc3QNKNG/F1-A08872-77-EF-4-EB9-AA9-F-56-AAE7-B7-B4-CE.png",
+        "½ Litre": "https://i.ibb.co/5Xffsqnz/CD44-A8-CD-DB54-4-F91-AD48-9-CA750-DBF141.png",
+        "1 Litre": "https://i.ibb.co/BK4sY8JP/DB82-A609-D0-A2-45-F8-A773-02-E5-F6-EA4-B5-C.png",
+        "2 Litres": "https://i.ibb.co/PzMnVdF3/402-B1579-4-DFE-4-C17-B7-F1-2219825-F26-BA.png",
+        "3 Litres": "https://i.ibb.co/m5C25pb6/69823104-D592-40-A4-8276-540171-ED7-AD7.png",
+        "4 Litres": "https://i.ibb.co/bRDsjWQ7/1-ED18588-7-EE0-4325-99-F1-B76296-F577-D2.png",
+        "5 Litres": "https://i.ibb.co/MDT6Q39b/93063166-B473-45-E9-BA19-8-E9-FFE0-F0-FB0.png",
+        "6 Litres": "https://i.ibb.co/v6PyMHB9/428-EACEE-CCDC-49-C3-B684-B192-CB8064-CF.png",
+        "7 Litres": "https://i.ibb.co/SXsdcQq9/BB81363-A-EF5-A-4-EA7-BA60-52-FED12-EDEAD.png",
+        "8 Litres": "https://i.ibb.co/8g9KPmg4/0-AD790-F5-08-DA-4-F82-8-DEF-F90-BA2-B035-E3.png",
+        "9 Litres": "https://i.ibb.co/tPcTmj12/1-D752-BC8-B2-A2-4-E08-9-EC1-FC8-A9-A4-BE9-BF.png",
+        "10 Litres": "https://i.ibb.co/4nBQjdQT/223186-B3-501-F-4-CC5-AF80-A2-B98039-D49-C.png",
+        "11 Litres": "https://i.ibb.co/rK6NZ3HC/D76-E2122-3147-4-E86-B2-ED-36-BB0-D17-F491.png",
+        "12 Litres": "https://i.ibb.co/fGD8G5ng/D9769-CD6-E600-4843-9253-40-EA0-A5-C0-F66.png",
+        "13 Litres": "https://i.ibb.co/bgZ629nP/BA251430-CFDF-4-CAA-8343-90-CF7-D9-E599-F.png",
+        "14 Litres": "https://i.ibb.co/7dy5Z2kx/4-A5973-D8-E382-47-BC-B1-A0-1211962-A549-B.png",
+        "15 Litres": "https://i.ibb.co/Hf81kb6y/F4-A70589-CE90-4570-A8-EC-AA9-EA5843-A83.png",
+        "16 Litres": "https://i.ibb.co/7t4xJbrV/5-BAC3-BD2-C891-404-A-BD41-35-F83-EDE9-F72.png",
+        "17 Litres": "https://i.ibb.co/PsTY3FfJ/E873-C49-D-9-AC1-44-C3-9-AF5-5-AB9-BCE8-AFDC.png",
+        "18 Litres": "https://i.ibb.co/7xJqCpHQ/4-FB77941-3-EC9-4168-998-B-E58-F443-FA041.png",
+        "19 Litres": "https://i.ibb.co/TMs0607k/157-A96-C5-458-D-450-F-88-E4-8-E6-F7-C2976-E6.png",
+        "20 Litres": "https://i.ibb.co/CpkTJk2K/C66-DDE47-7-BA7-4811-92-B2-B2-C8527-AFFC4.png",
+        "21 Litres": "https://i.ibb.co/Mx1YTSqC/83-A2-F63-A-5-D1-D-44-F8-BEC1-82-BADA084-DF0.png",
+        "22 Litres": "https://i.ibb.co/DPqGNsfY/000-DCB3-D-8-EB1-4823-913-A-F74-F01-B4-B716.png",
+        "23 Litres": "https://i.ibb.co/HfdJTD5Y/61-F6-DAC5-57-E0-4371-A97-F-BCB40719-DF8-C.png",
+        "24 Litres": "https://i.ibb.co/bRYmtNkF/D4-F47-B78-6342-46-BC-A2-D2-47-E5-F84-B3-E08.png",
+        "25 Litres": "https://i.ibb.co/qL3PzJrb/8-B6725-FC-6-DEB-46-D5-B53-B-2816706-EE871.png"
+    };
+    const SMALL = { "⅛": ["eighth", 0.125], "¼": ["quarter", 0.25], "½": ["half", 0.5] };
+    let orderData = [];
+    let orderTab = "orders";
+
+    const money = amount => `₦${Number(amount).toLocaleString("en-NG")}`;
+    const itemsOf = order => (Array.isArray(order.items) ? order.items : []);
+    const when = date => new Date(date).toLocaleString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+    const thumb = size => {
+        const img = element("img", "", "thumb");
+        img.alt = "";
+        img.loading = "lazy";
+        if (HONEY_IMAGES[size]) img.src = HONEY_IMAGES[size];
+        return img;
+    };
+
+    const action = (text, className, run) => {
+        const button = element("button", text, className);
+        button.type = "button";
+        button.addEventListener("click", run);
+        return button;
+    };
+
+    /* "Repeat order" and "Buy again": put the jars back in the cart. */
+    const buyAgain = items => {
+        let cart = [];
+        try {
+            cart = JSON.parse(localStorage.getItem("3w_honey_cart")) || [];
+        } catch (error) {
+            console.warn(error);
+        }
+        items.forEach(({ size, quantity }) => {
+            const small = SMALL[String(size).charAt(0)];
+            const litres = small ? small[1] : parseInt(size, 10);
+            if (!litres) return;
+            const id = small ? `honey-${small[0]}-litre` : `honey-${litres}-litre`;
+            const existing = cart.find(item => item.id === id);
+            const count = Number(quantity) || 1;
+            if (existing) existing.quantity = Math.min(99, existing.quantity + count);
+            else cart.push({ id, name: "3W Ventures Honey", size, litres, quantity: Math.min(99, count), price: litres * 10000 });
+        });
+        localStorage.setItem("3w_honey_cart", JSON.stringify(cart));
+        location.href = "cart.html";
+    };
+
+    const orderRow = order => {
+        const items = itemsOf(order);
+        const first = items[0] || { size: "Honey", quantity: 1 };
+        const title = `${first.size} Honey × ${first.quantity}` + (items.length > 1 ? ` + ${items.length - 1} more` : "");
+        const status = order.status || "New";
+
+        const info = element("div", "", "info");
+        const meta = element("span", "", "meta");
+        meta.append(element("span", when(order.created_at)), element("span", `#${order.reference}`, "ref"));
+        const extra = element("span", "", "meta");
+        extra.append(element("span", money(order.total)), element("span", `Status: ${status}`));
+        info.append(element("strong", title), meta, extra);
+
+        const detail = element("div", "", "detail");
+        detail.hidden = true;
+        const lines = element("ul");
+        lines.append(...items.map(i => element("li", `${i.size} Honey × ${i.quantity}`)));
+        detail.append(
+            lines,
+            element("p", `Total (before delivery fee): ${money(order.total)}`),
+            element("p", `Status: ${status}`),
+            element("p", order.address ? `Address: ${order.address}` : "Delivery is arranged with you."),
+            element("p", `Reference: ${order.reference}`, "note"),
+            action("Repeat order", "pill solid", () => buyAgain(items))
+        );
+
+        const arrow = action("→", "arrow", () => toggle());
+        arrow.setAttribute("aria-label", "View order details");
+        arrow.setAttribute("aria-expanded", "false");
+        const toggle = () => {
+            detail.hidden = !detail.hidden;
+            arrow.setAttribute("aria-expanded", String(!detail.hidden));
+        };
+
+        const actions = element("div", "", "acts");
+        actions.append(
+            action("View Order", "pill wide-only", toggle),
+            action("Repeat order", "pill solid wide-only", () => buyAgain(items)),
+            arrow
+        );
+
+        const row = element("article", "", `order-row${status === "Cancelled" ? " cancelled" : ""}`);
+        row.append(thumb(first.size), info, actions, detail);
+        return row;
+    };
+
+    const itemRow = ([size, info]) => {
+        const text = element("div", "", "info");
+        text.append(
+            element("strong", `${size} Honey`),
+            element("span", `Ordered ${info.quantity} · last on ${when(info.last)}`, "meta")
+        );
+        const actions = element("div", "", "acts");
+        actions.append(action("Buy again", "pill solid", () => buyAgain([{ size, quantity: 1 }])));
+        const row = element("article", "", "order-row");
+        row.append(thumb(size), text, actions);
+        return row;
+    };
+
+    const drawOrders = () => {
+        const list = document.getElementById("order-list");
+        const status = document.getElementById("order-status").value;
+        const days = Number(document.getElementById("order-period").value);
+        const shown = orderData.filter(order =>
+            (!status || (order.status || "New") === status) &&
+            (!days || Date.now() - new Date(order.created_at) <= days * 86400000));
+
+        if (!shown.length) {
+            list.replaceChildren(element("p", orderData.length ? "No orders match these filters." : "You have no orders yet.", "empty"));
+            return;
+        }
+
+        if (orderTab === "orders") {
+            list.replaceChildren(...shown.map(orderRow));
+            return;
+        }
+
+        const bought = new Map();
+        shown.forEach(order => itemsOf(order).forEach(({ size, quantity }) => {
+            const info = bought.get(size) || { quantity: 0, last: order.created_at };
+            info.quantity += Number(quantity) || 1;
+            bought.set(size, info);
+        }));
+        list.replaceChildren(...[...bought].map(itemRow));
+    };
+
+    document.querySelectorAll("[data-order-tab]").forEach(tab => {
+        tab.addEventListener("click", () => {
+            orderTab = tab.dataset.orderTab;
+            document.querySelectorAll("[data-order-tab]").forEach(other => {
+                other.setAttribute("aria-pressed", String(other === tab));
+            });
+            drawOrders();
+        });
+    });
+    ["order-status", "order-period"].forEach(id => {
+        document.getElementById(id).addEventListener("change", drawOrders);
+    });
+
     const loadOrders = async () => {
         const list = document.getElementById("order-list");
-        list.replaceChildren(element("p", "Loading your orders…"));
+        list.replaceChildren(element("p", "Loading your orders…", "empty"));
 
         const { data, error } = await client.from("orders")
             .select("*")
@@ -235,27 +409,12 @@
             .order("created_at", { ascending: false });
 
         if (error) {
-            list.replaceChildren(element("p", "Order history is not available right now."));
+            list.replaceChildren(element("p", "Order history is not available right now.", "empty"));
             return;
         }
 
-        if (!data.length) {
-            list.replaceChildren(element("p", "You have no orders yet."));
-            return;
-        }
-
-        list.replaceChildren(...data.map(order => {
-            const card = element("article", "", "item");
-            const date = new Date(order.created_at).toLocaleDateString("en-NG", { dateStyle: "medium" });
-            const items = order.items.map(i => `${i.size} × ${i.quantity}`).join(", ");
-            card.append(
-                element("strong", `₦${Number(order.total).toLocaleString("en-NG")}`),
-                element("p", items),
-                element("p", `Status: ${order.status || "New"}`),
-                element("p", `${date} · Ref: ${order.reference}`, "note")
-            );
-            return card;
-        }));
+        orderData = data;
+        drawOrders();
     };
 
     /* Which part of the profile is open: the menu or one of its pages. */
@@ -264,6 +423,7 @@
         const panels = [...page.querySelectorAll("[data-panel]")];
         const name = panels.some(p => p.dataset.panel === wanted) ? wanted : "menu";
         panels.forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
+        document.body.classList.toggle("orders-open", name === "orders");
         if (name === "orders") loadOrders();
     };
 
