@@ -73,3 +73,13 @@ body.signed-in #auth-message { margin: 16px; }
 .social button[data-provider="apple"] { background: #000; border-color: #000; color: #fff; }
 .social button[hidden] { display: none; }
 #code { letter-spacing: .35em; text-align: center; font-size: 1.3rem; }
+
+.field-help { display: block; margin-top: 6px; color: #75685c; font-size: .84rem; }
+.field-help a { color: #8a6410; font-weight: 700; }
+#edit-email { background: #efe9dd; color: #75685c; }
+#edit-dob { width: 100%; min-height: 52px; }
+
+.legal { width: min(680px, 100%); margin: 0 auto; padding: 32px 26px; background: #fff; border-radius: 20px; box-shadow: 0 14px 40px rgba(36,23,15,.1); }
+.legal h1 { font-size: 1.8rem; margin-bottom: 20px; }
+.legal h2 { font-size: 1.15rem; margin: 22px 0 6px; }
+.legal a { color: #8a6410; font-weight: 700; }

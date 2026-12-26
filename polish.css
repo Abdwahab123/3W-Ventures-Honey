@@ -143,3 +143,19 @@ body[data-members] .tabbar { display: none; }
 @media (max-width: 520px) {
     body header.site-header .site-logo { display: block; }
 }
+
+/* The bottom bar is for phones only */
+@media (min-width: 769px) {
+    body .tabbar { display: none; }
+    body.signed-in .account-page { padding-bottom: 48px; }
+}
+
+/* Phones: the bottom bar holds the whole menu, so no hamburger */
+.tabbar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.tabbar a { position: relative; font-size: .66rem; white-space: nowrap; }
+.tabbar b { position: absolute; top: -3px; left: calc(50% + 5px); min-width: 17px; padding: 0 4px; border-radius: 999px; background: #d4a72c; color: #24170f; font-size: .62rem; line-height: 17px; text-align: center; }
+@media (max-width: 768px) {
+    body.has-tabbar header.site-header .shop-menu-toggle,
+    body.has-tabbar header.site-header .shop-header-inner .main-nav { display: none; }
+    body.has-tabbar { padding-bottom: 90px; }
+}

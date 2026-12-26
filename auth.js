@@ -58,16 +58,35 @@
         bar.innerHTML = [
             ["home.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/></svg>', "Home"],
             ["shop.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M8 4h8v3H8zM7 7h10l1 3v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9zM6 13h12"/></svg>', "Shop"],
-            ["cart.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 7H6M9 19.5h.01M17 19.5h.01"/></svg>', "Cart"],
-            ["contact.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v5H4zM17 13h3v5h-3z"/></svg>', "Support"],
-            ["account.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5"/></svg>', "Profile"]
+            ["about.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.500h.01"/></svg>', "Our Story"],
+            ["contact.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v5H4zM17 13h3v5h-3z"/></svg>', "Contact"],
+            ["account.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5"/></svg>', "Account"],
+            ["cart.html", '<svg class="line-icon" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 7H6M9 19.5h.01M17 19.5h.01"/></svg>', "Cart"]
         ].map(([href, icon, label]) =>
-            `<a href="${href}"${href === here ? ' aria-current="page"' : ""}><span aria-hidden="true">${icon}</span>${label}</a>`
+            `<a href="${href}"${href === here ? ' aria-current="page"' : ""}><span aria-hidden="true">${icon}</span>${label}${href === "cart.html" ? '<b data-cart-count>0</b>' : ""}</a>`
         ).join("");
         document.body.appendChild(bar);
+
+        /* The bar replaces the hamburger menu on phones. */
+        document.body.classList.add("has-tabbar");
+        let cart = [];
+        try {
+            cart = JSON.parse(localStorage.getItem("3w_honey_cart")) || [];
+        } catch (error) {
+            console.warn(error);
+        }
+        bar.querySelector("[data-cart-count]").textContent =
+            cart.reduce((sum, i) => sum + Number(i.quantity || 0), 0);
     };
 
     if (document.body.hasAttribute("data-members")) addTabBar();
+
+    /* The privacy page is public, so show the bar only to logged-in customers. */
+    if (document.body.hasAttribute("data-tabbar")) {
+        client.auth.getSession().then(({ data }) => {
+            if (data.session) addTabBar();
+        });
+    }
 
     /* Order history: keep a copy of each order for the customer. */
     window.HoneyAccount = {
@@ -266,6 +285,10 @@
                 name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
             document.getElementById("edit-name").value = details.full_name || "";
             document.getElementById("edit-phone").value = details.phone || "";
+            document.getElementById("edit-email").value = currentUser.email;
+            const birthday = document.getElementById("edit-dob");
+            birthday.max = new Date().toISOString().slice(0, 10);
+            birthday.value = details.date_of_birth || "";
             renderAddresses();
 
             let cart = [];
@@ -447,7 +470,11 @@
 
     handle("profile-form", async () => {
         const { data, error } = await client.auth.updateUser({
-            data: { full_name: value("edit-name"), phone: value("edit-phone") }
+            data: {
+                full_name: value("edit-name"),
+                phone: value("edit-phone"),
+                date_of_birth: value("edit-dob")
+            }
         });
         if (error) throw error;
         currentUser = data.user;
