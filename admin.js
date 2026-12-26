@@ -35,7 +35,8 @@
 
     const stats = () => {
         const today = lagosDay(Date.now());
-        const live = orders.filter(order => order.status !== "Cancelled");
+        /* Money totals count only payments that Paystack has confirmed. */
+        const live = orders.filter(order => order.status !== "Cancelled" && order.payment_status === "Paid");
         const total = rows => money(rows.reduce((sum, order) => sum + Number(order.total), 0));
         document.getElementById("stat-new").textContent = orders.filter(order => order.status === "New").length;
         document.getElementById("stat-today").textContent =
@@ -73,6 +74,13 @@
             element("p", `Ref: ${order.reference}`, "note")
         );
 
+        const payment = order.payment_status || "Unverified";
+        const badge = element("p", payment === "Wrong amount"
+            ? `Wrong amount: paid ${money(order.paid_amount)}`
+            : payment === "Unverified" ? "Payment not checked yet" : payment,
+            `pay ${payment.toLowerCase().replace(" ", "-")}`);
+        head.after(badge);
+
         const actions = element("div", "", "actions");
         const select = element("select");
         select.setAttribute("aria-label", "Order status");
@@ -102,9 +110,32 @@
                 link("Call", `tel:+${phone}`)
             );
         }
+        if (payment !== "Paid") {
+            const check = element("button", "Check payment", "action");
+            check.type = "button";
+            check.addEventListener("click", async () => {
+                check.disabled = true;
+                say("Checking with Paystack…");
+                const found = await verify(order);
+                check.disabled = false;
+                if (!found) return say("Could not check the payment. Is the verify-payment function set up?", "error");
+                say(`Payment check: ${order.payment_status}.`, order.payment_status === "Paid" ? "success" : "error");
+                draw();
+            });
+            actions.append(check);
+        }
         box.append(actions);
         return box;
     };
+
+    async function verify(order) {
+        const { data, error } = await client.functions.invoke("verify-payment",
+            { body: { reference: order.reference } });
+        if (error || !data || !data.payment_status) return false;
+        order.payment_status = data.payment_status;
+        order.paid_amount = data.paid_amount;
+        return true;
+    }
 
     function draw() {
         stats();
@@ -126,6 +157,13 @@
         dashboard.hidden = false;
         say("");
         draw();
+
+        /* Check any order that has not been confirmed yet (ten at a time). */
+        const waiting = orders.filter(order => order.payment_status === "Unverified").slice(0, 10);
+        for (const order of waiting) {
+            if (!await verify(order)) return;
+        }
+        if (waiting.length) draw();
     };
 
     filter.addEventListener("change", draw);

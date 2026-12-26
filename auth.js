@@ -97,7 +97,12 @@
             const save = client.from("orders").insert(full)
                 .then(result => result.error ? client.from("orders").insert(basic) : result)
                 .then(({ error }) => {
-                    if (error) console.warn("Order history not saved:", error.message);
+                    if (error) {
+                        console.warn("Order history not saved:", error.message);
+                        return;
+                    }
+                    /* Ask the server to confirm the payment with Paystack. */
+                    return client.functions.invoke("verify-payment", { body: { reference: order.reference } });
                 })
                 .catch(error => console.warn("Order history not saved:", error));
 
@@ -321,6 +326,7 @@
             lines,
             element("p", `Total (before delivery fee): ${money(order.total)}`),
             element("p", `Status: ${status}`),
+            element("p", `Payment: ${order.payment_status === "Paid" ? "Confirmed" : "Awaiting confirmation"}`),
             element("p", order.address ? `Address: ${order.address}` : "Delivery is arranged with you."),
             element("p", `Reference: ${order.reference}`, "note"),
             action("Repeat order", "pill solid", () => buyAgain(items))

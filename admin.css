@@ -24,3 +24,7 @@ select, button, .action { min-height: 44px; padding: 0 14px; border: 1px solid #
 .note { color: #75685c; font-size: .82rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .action { display: inline-flex; align-items: center; text-decoration: none; }
+
+.order .pay { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #fff4d6; color: #6b4e00; font-size: .82rem; font-weight: 800; }
+.order .pay.paid { background: #e9f7ee; color: #1f6b3a; }
+.order .pay.not-paid, .order .pay.wrong-amount { background: #fdecea; color: #8c1d18; }
