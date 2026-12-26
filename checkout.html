@@ -327,6 +327,9 @@
                             const historySaved = window.HoneyAccount
                                 ? window.HoneyAccount.saveOrder({
                                     reference: transactionReference,
+                                    customer_name: name,
+                                    customer_phone: phone,
+                                    customer_email: email,
                                     total: subtotal,
                                     items: items.map(item => ({
                                         size: item.size,

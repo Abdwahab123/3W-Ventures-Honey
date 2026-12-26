@@ -1,0 +1,26 @@
+* { box-sizing: border-box; margin: 0; }
+body { background: #f4efe7; color: #24170f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+[hidden] { display: none !important; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 16px; background: #24170f; color: #fff; }
+.top h1 { font: 700 1.3rem Georgia, serif; }
+.top a { color: #f1d477; font-weight: 700; text-decoration: none; }
+main { width: min(760px, 100%); margin: 0 auto; padding: 16px; }
+#message:empty { display: none; }
+#message { margin-bottom: 12px; padding: 12px 14px; border-radius: 12px; background: #fff; }
+#message.error { background: #fdecea; color: #8c1d18; }
+#message.success { background: #e9f7ee; color: #1f6b3a; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stats div { padding: 14px 10px; border-radius: 14px; background: #fff; text-align: center; }
+.stats span { display: block; color: #75685c; font-size: .78rem; font-weight: 700; }
+.stats strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.warning { margin: 14px 0; padding: 12px 14px; border-radius: 12px; background: #fff4d6; font-size: .88rem; }
+.tools { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+select, button, .action { min-height: 44px; padding: 0 14px; border: 1px solid #d9ccb4; border-radius: 999px; background: #fff; color: #24170f; font: 700 .92rem system-ui, sans-serif; }
+#refresh { margin-left: auto; background: #d4a72c; border-color: #d4a72c; cursor: pointer; }
+.order { margin-bottom: 14px; padding: 16px; border-radius: 16px; background: #fff; overflow-wrap: anywhere; }
+.order-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; color: #75685c; }
+.order-head strong { color: #24170f; font-size: 1.25rem; }
+.order h2 { margin: 6px 0; font-size: 1.05rem; }
+.note { color: #75685c; font-size: .82rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.action { display: inline-flex; align-items: center; text-decoration: none; }

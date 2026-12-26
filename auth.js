@@ -91,7 +91,11 @@
     /* Order history: keep a copy of each order for the customer. */
     window.HoneyAccount = {
         saveOrder(order) {
-            const save = client.from("orders").insert(order)
+            const form = document.querySelector("form[data-address]");
+            const full = { ...order, address: form ? form.dataset.address : null };
+            const basic = { reference: order.reference, total: order.total, items: order.items };
+            const save = client.from("orders").insert(full)
+                .then(result => result.error ? client.from("orders").insert(basic) : result)
                 .then(({ error }) => {
                     if (error) console.warn("Order history not saved:", error.message);
                 })
@@ -226,7 +230,8 @@
         list.replaceChildren(element("p", "Loading your orders…"));
 
         const { data, error } = await client.from("orders")
-            .select("reference, items, total, created_at")
+            .select("*")
+            .eq("user_id", currentUser.id)
             .order("created_at", { ascending: false });
 
         if (error) {
@@ -246,6 +251,7 @@
             card.append(
                 element("strong", `₦${Number(order.total).toLocaleString("en-NG")}`),
                 element("p", items),
+                element("p", `Status: ${order.status || "New"}`),
                 element("p", `${date} · Ref: ${order.reference}`, "note")
             );
             return card;
@@ -265,7 +271,12 @@
 
         const signedIn = Boolean(currentUser) && !resetting;
         document.body.classList.toggle("signed-in", signedIn);
-        if (signedIn) addTabBar();
+        if (signedIn) {
+            addTabBar();
+            client.rpc("is_admin").then(({ data }) => {
+                document.getElementById("owner-row").hidden = data !== true;
+            });
+        }
 
         if (currentUser && (resetting || location.hash === "#password")) {
             return show("new-password");
