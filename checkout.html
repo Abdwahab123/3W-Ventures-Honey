@@ -177,7 +177,7 @@
     </footer>
 
     <script src="java.js" defer></script>
-    <script src="https://js.paystack.co/v1/inline.js" defer></script>
+    <script src="https://js.paystack.co/v2/inline.js" defer></script>
     <script defer>
         document.addEventListener("DOMContentLoaded", function () {
             const FORM_ENDPOINT = "https://formspree.io/f/mzedonrg";
@@ -274,12 +274,12 @@
                 submitButton.textContent = "Opening secure payment…";
 
                 try {
-                    const handler = window.PaystackPop.setup({
+                    new window.PaystackPop().newTransaction({
                         key: PAYSTACK_PUBLIC_KEY,
                         email: email,
                         amount: Math.round(subtotal * 100),
                         currency: "NGN",
-                        ref: orderReference,
+                        reference: orderReference,
                         metadata: {
                             custom_fields: [
                                 { display_name: "Customer name", variable_name: "customer_name", value: name },
@@ -287,7 +287,7 @@
                                 { display_name: "Order items", variable_name: "order_items", value: itemSummary }
                             ]
                         },
-                        callback: function (response) {
+                        onSuccess: function (response) {
                             submitButton.textContent = "Saving your order…";
 
                             const transactionReference = response && response.reference
@@ -361,13 +361,17 @@
                                 submitButton.textContent = "Pay Securely with Paystack";
                             });
                         },
-                        onClose: function () {
+                        onError: function (error) {
+                            console.error("Paystack error:", error);
+                            alert("Paystack could not start. Please refresh the page and try again.");
+                            submitButton.disabled = false;
+                            submitButton.textContent = "Pay Securely with Paystack";
+                        },
+                        onCancel: function () {
                             submitButton.disabled = false;
                             submitButton.textContent = "Pay Securely with Paystack";
                         }
                     });
-
-                    handler.openIframe();
                 } catch (error) {
                     console.error("Paystack setup error:", error);
                     alert("Paystack could not start. Please refresh the page and try again. If it continues, open the Console and send me the new red error.");
