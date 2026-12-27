@@ -63,7 +63,7 @@
         );
 
         const items = (Array.isArray(order.items) ? order.items : [])
-            .map(item => `${item.size} × ${item.quantity}`).join(", ");
+            .map(item => `${item.product || "Honey"} ${item.size} × ${item.quantity}`).join(", ");
 
         box.append(
             head,

@@ -261,6 +261,11 @@
         "25 Litres": "https://i.ibb.co/qL3PzJrb/8-B6725-FC-6-DEB-46-D5-B53-B-2816706-EE871.png"
     };
     const SMALL = { "⅛": ["eighth", 0.125], "¼": ["quarter", 0.25], "½": ["half", 0.5] };
+    const DRINK_IMAGES = {
+        "Zobo": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%238e1638%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EZobo%3C/text%3E%3C/svg%3E",
+        "Tigernut": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23e8d5ae%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3ETigernut%3C/text%3E%3C/svg%3E",
+        "Kunu": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23c99a5b%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EKunu%3C/text%3E%3C/svg%3E"
+    };
     let orderData = [];
     let orderTab = "orders";
 
@@ -268,11 +273,12 @@
     const itemsOf = order => (Array.isArray(order.items) ? order.items : []);
     const when = date => new Date(date).toLocaleString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
-    const thumb = size => {
+    const thumb = (size, product) => {
         const img = element("img", "", "thumb");
         img.alt = "";
         img.loading = "lazy";
-        if (HONEY_IMAGES[size]) img.src = HONEY_IMAGES[size];
+        const source = product ? DRINK_IMAGES[product] : HONEY_IMAGES[size];
+        if (source) img.src = source;
         return img;
     };
 
@@ -291,7 +297,17 @@
         } catch (error) {
             console.warn(error);
         }
-        items.forEach(({ size, quantity }) => {
+        items.forEach(({ size, quantity, product }) => {
+            if (product) {
+                const litres = String(size).includes("ml") ? parseInt(size, 10) / 1000 : parseInt(size, 10);
+                if (!litres) return;
+                const id = `${product.toLowerCase()}-${Math.round(litres * 1000)}ml`;
+                const found = cart.find(item => item.id === id);
+                const count = Number(quantity) || 1;
+                if (found) found.quantity = Math.min(99, found.quantity + count);
+                else cart.push({ id, name: product, drink: product, size, litres, quantity: Math.min(99, count) });
+                return;
+            }
             const small = SMALL[String(size).charAt(0)];
             const litres = small ? small[1] : parseInt(size, 10);
             if (!litres) return;
@@ -308,7 +324,7 @@
     const orderRow = order => {
         const items = itemsOf(order);
         const first = items[0] || { size: "Honey", quantity: 1 };
-        const title = `${first.size} Honey × ${first.quantity}` + (items.length > 1 ? ` + ${items.length - 1} more` : "");
+        const title = `${first.product || "Honey"} ${first.size} × ${first.quantity}` + (items.length > 1 ? ` + ${items.length - 1} more` : "");
         const status = order.status || "New";
 
         const info = element("div", "", "info");
@@ -321,7 +337,7 @@
         const detail = element("div", "", "detail");
         detail.hidden = true;
         const lines = element("ul");
-        lines.append(...items.map(i => element("li", `${i.size} Honey × ${i.quantity}`)));
+        lines.append(...items.map(i => element("li", `${i.product || "Honey"} ${i.size} × ${i.quantity}`)));
         detail.append(
             lines,
             element("p", `Total (before delivery fee): ${money(order.total)}`),
@@ -348,20 +364,21 @@
         );
 
         const row = element("article", "", `order-row${status === "Cancelled" ? " cancelled" : ""}`);
-        row.append(thumb(first.size), info, actions, detail);
+        row.append(thumb(first.size, first.product), info, actions, detail);
         return row;
     };
 
-    const itemRow = ([size, info]) => {
+    const itemRow = info => {
+        const { size, product } = info;
         const text = element("div", "", "info");
         text.append(
-            element("strong", `${size} Honey`),
+            element("strong", `${product || "Honey"} ${size}`),
             element("span", `Ordered ${info.quantity} · last on ${when(info.last)}`, "meta")
         );
         const actions = element("div", "", "acts");
-        actions.append(action("Buy again", "pill solid", () => buyAgain([{ size, quantity: 1 }])));
+        actions.append(action("Buy again", "pill solid", () => buyAgain([{ size, product, quantity: 1 }])));
         const row = element("article", "", "order-row");
-        row.append(thumb(size), text, actions);
+        row.append(thumb(size, product), text, actions);
         return row;
     };
 
@@ -384,12 +401,13 @@
         }
 
         const bought = new Map();
-        shown.forEach(order => itemsOf(order).forEach(({ size, quantity }) => {
-            const info = bought.get(size) || { quantity: 0, last: order.created_at };
+        shown.forEach(order => itemsOf(order).forEach(({ size, quantity, product }) => {
+            const key = `${product || "Honey"} ${size}`;
+            const info = bought.get(key) || { size, product, quantity: 0, last: order.created_at };
             info.quantity += Number(quantity) || 1;
-            bought.set(size, info);
+            bought.set(key, info);
         }));
-        list.replaceChildren(...[...bought].map(itemRow));
+        list.replaceChildren(...[...bought.values()].map(itemRow));
     };
 
     document.querySelectorAll("[data-order-tab]").forEach(tab => {

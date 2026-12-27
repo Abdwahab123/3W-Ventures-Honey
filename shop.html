@@ -112,6 +112,183 @@
         <section class="shop-collection-section">
             <div class="container">
 
+                <div class="shop-tabs" role="group" aria-label="Choose a section">
+                    <button type="button" data-shop-tab="honey" aria-pressed="true">Honey</button>
+                    <button type="button" data-shop-tab="drinks" aria-pressed="false">Drinks</button>
+                </div>
+
+                <div id="drinks-view" hidden>
+                    <div class="shop-section-heading">
+                        <div>
+                            <span class="eyebrow">REFRESH YOURSELF</span>
+                            <h2>Our Drinks</h2>
+                            <p>Zobo, Tigernut and Kunu. Pick your size below.</p>
+                        </div>
+                    </div>
+                    <div class="shop-product-grid" id="drink-products">
+                    <article class="shop-product-card" data-product-card data-litres="0.35" data-product-size="350 ml">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%238e1638%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EZobo%3C/text%3E%3C/svg%3E" alt="Zobo drink, 350 ml" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Zobo · 350 ml</h3>
+                            <strong class="shop-product-price">₦350</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Zobo 350 ml quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="zobo-350ml" data-product-name="Zobo" data-drink="Zobo" data-product-size="350 ml" data-litres="0.35">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="0.5" data-product-size="500 ml">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%238e1638%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EZobo%3C/text%3E%3C/svg%3E" alt="Zobo drink, 500 ml" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Zobo · 500 ml</h3>
+                            <strong class="shop-product-price">₦500</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Zobo 500 ml quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="zobo-500ml" data-product-name="Zobo" data-drink="Zobo" data-product-size="500 ml" data-litres="0.5">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="1" data-product-size="1 Litre">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%238e1638%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EZobo%3C/text%3E%3C/svg%3E" alt="Zobo drink, 1 Litre" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Zobo · 1 Litre</h3>
+                            <strong class="shop-product-price">₦1,000</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Zobo 1 Litre quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="zobo-1000ml" data-product-name="Zobo" data-drink="Zobo" data-product-size="1 Litre" data-litres="1">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="5" data-product-size="5 Litres">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%238e1638%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EZobo%3C/text%3E%3C/svg%3E" alt="Zobo drink, 5 Litres" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Zobo · 5 Litres</h3>
+                            <strong class="shop-product-price">₦5,000</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Zobo 5 Litres quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="zobo-5000ml" data-product-name="Zobo" data-drink="Zobo" data-product-size="5 Litres" data-litres="5">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="0.35" data-product-size="350 ml">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23e8d5ae%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3ETigernut%3C/text%3E%3C/svg%3E" alt="Tigernut drink, 350 ml" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Tigernut · 350 ml</h3>
+                            <strong class="shop-product-price">₦1,000</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Tigernut 350 ml quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="tigernut-350ml" data-product-name="Tigernut" data-drink="Tigernut" data-product-size="350 ml" data-litres="0.35">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="0.5" data-product-size="500 ml">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23e8d5ae%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3ETigernut%3C/text%3E%3C/svg%3E" alt="Tigernut drink, 500 ml" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Tigernut · 500 ml</h3>
+                            <strong class="shop-product-price">₦1,200</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Tigernut 500 ml quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="tigernut-500ml" data-product-name="Tigernut" data-drink="Tigernut" data-product-size="500 ml" data-litres="0.5">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="1" data-product-size="1 Litre">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23e8d5ae%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3ETigernut%3C/text%3E%3C/svg%3E" alt="Tigernut drink, 1 Litre" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Tigernut · 1 Litre</h3>
+                            <strong class="shop-product-price">₦2,500</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Tigernut 1 Litre quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="tigernut-1000ml" data-product-name="Tigernut" data-drink="Tigernut" data-product-size="1 Litre" data-litres="1">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="0.35" data-product-size="350 ml">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23c99a5b%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EKunu%3C/text%3E%3C/svg%3E" alt="Kunu drink, 350 ml" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Kunu · 350 ml</h3>
+                            <strong class="shop-product-price">₦1,000</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Kunu 350 ml quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="kunu-350ml" data-product-name="Kunu" data-drink="Kunu" data-product-size="350 ml" data-litres="0.35">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="0.5" data-product-size="500 ml">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23c99a5b%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EKunu%3C/text%3E%3C/svg%3E" alt="Kunu drink, 500 ml" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Kunu · 500 ml</h3>
+                            <strong class="shop-product-price">₦1,200</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Kunu 500 ml quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="kunu-500ml" data-product-name="Kunu" data-drink="Kunu" data-product-size="500 ml" data-litres="0.5">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="shop-product-card" data-product-card data-litres="1" data-product-size="1 Litre">
+                        <div class="shop-product-image">
+                            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Crect%20width%3D%27200%27%20height%3D%27200%27%20fill%3D%27%23f7efdf%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2720%27%20width%3D%2728%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%2324170f%27/%3E%3Cpath%20d%3D%27M88%2038h24v18c0%2010%2022%2016%2022%2038v70c0%2010-6%2016-16%2016H82c-10%200-16-6-16-16V94c0-22%2022-28%2022-38z%27%20fill%3D%27%23c99a5b%27/%3E%3Crect%20x%3D%2766%27%20y%3D%27110%27%20width%3D%2768%27%20height%3D%2734%27%20fill%3D%27%23fffaf0%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%27133%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2718%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%2324170f%27%3EKunu%3C/text%3E%3C/svg%3E" alt="Kunu drink, 1 Litre" loading="lazy">
+                        </div>
+                        <div class="shop-product-details">
+                            <span class="shop-product-tag">Fresh drink</span>
+                            <h3>Kunu · 1 Litre</h3>
+                            <strong class="shop-product-price">₦2,500</strong>
+                            <div class="shop-quantity" data-quantity-wrap hidden>
+                                <button type="button" data-product-minus aria-label="Decrease quantity">−</button>
+                                <input type="number" data-product-quantity value="1" min="1" max="99" aria-label="Kunu 1 Litre quantity">
+                                <button type="button" data-product-plus aria-label="Increase quantity">+</button>
+                            </div>
+                            <button type="button" class="button shop-add-button" data-add-to-cart data-product-id="kunu-1000ml" data-product-name="Kunu" data-drink="Kunu" data-product-size="1 Litre" data-litres="1">Add to Cart</button>
+                        </div>
+                    </article>
+                    </div>
+                </div>
+
                 <div class="shop-section-heading">
                     <div>
                         <span class="eyebrow">FIND YOUR FAVOURITE</span>
@@ -581,6 +758,25 @@ const image = imageLinks[product.litres] || "";
                 window.HoneyShop.updateCartDisplay();
             });
             renderProducts();
+        })();
+    </script>
+
+    <!-- HONEY / DRINKS TABS -->
+    <script>
+        (() => {
+            const tabs = document.querySelectorAll("[data-shop-tab]");
+            const honey = [
+                document.querySelector("#drinks-view ~ .shop-section-heading"),
+                document.getElementById("shop-products")
+            ];
+            const show = name => {
+                tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.shopTab === name)));
+                document.getElementById("drinks-view").hidden = name !== "drinks";
+                honey.forEach(part => { part.hidden = name === "drinks"; });
+            };
+            tabs.forEach(tab => tab.addEventListener("click", () => show(tab.dataset.shopTab)));
+            window.addEventListener("hashchange", () => show(location.hash === "#drinks" ? "drinks" : "honey"));
+            if (location.hash === "#drinks") show("drinks");
         })();
     </script>
 

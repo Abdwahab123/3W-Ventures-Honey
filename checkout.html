@@ -208,7 +208,7 @@
 
             if (cartContainer) {
                 if (!items.length) {
-                    cartContainer.innerHTML = '<p>Your cart is empty. <a href="shop.html">Shop honey</a> to add products before checkout.</p>';
+                    cartContainer.innerHTML = '<p>Your cart is empty. <a href="shop.html">Go to the shop</a> to add products before checkout.</p>';
                     if (submitButton) submitButton.disabled = true;
                 } else {
                     cartContainer.innerHTML = items.map(item => {
@@ -234,7 +234,7 @@
                 formData.append("Order reference", details.orderReference);
                 formData.append("Paystack transaction reference", details.transactionReference || "Not available");
                 formData.append("Payment status", details.paymentStatus);
-                formData.append("Honey subtotal (NGN)", subtotal.toFixed(2));
+                formData.append("Order subtotal (NGN)", subtotal.toFixed(2));
                 formData.append("Order items", details.itemSummary);
                 formData.append("Delivery address (saved on account)", form.dataset.address || "Not saved");
                 formData.append("_subject", "3W Ventures Honey checkout — " + details.orderReference);
@@ -253,7 +253,7 @@
                 if (!form.reportValidity()) return;
 
                 if (!items.length || subtotal <= 0) {
-                    alert("Your cart is empty. Please add honey to your cart before checkout.");
+                    alert("Your cart is empty. Please add something to your cart before checkout.");
                     return;
                 }
 
@@ -332,6 +332,7 @@
                                     customer_email: email,
                                     total: subtotal,
                                     items: items.map(item => ({
+                                        product: item.drink,
                                         size: item.size,
                                         quantity: Number(item.quantity) || 1
                                     }))

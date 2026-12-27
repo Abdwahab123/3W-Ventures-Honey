@@ -12,6 +12,14 @@ const HoneyShop = (() => {
 
     let initialized = false;
 
+    /* DRINK PRICES. If one changes, change it in shop.html and in the
+       verify-payment function too. */
+    const DRINKS = {
+        "Zobo": { "350 ml": 350, "500 ml": 500, "1 Litre": 1000, "5 Litres": 5000 },
+        "Tigernut": { "350 ml": 1000, "500 ml": 1200, "1 Litre": 2500 },
+        "Kunu": { "350 ml": 1000, "500 ml": 1200, "1 Litre": 2500 }
+    };
+
     /* HONEY SIZES */
 
     const SIZES = [
@@ -39,6 +47,10 @@ const HoneyShop = (() => {
     const priceForSize = litres =>
         Math.round(Number(litres) * PRICE_PER_LITRE);
 
+    const priceOf = item => item.drink
+        ? (DRINKS[item.drink] || {})[item.size] || 0
+        : priceForSize(item.litres);
+
     /* GET SAVED CART */
 
     function getCart() {
@@ -64,8 +76,9 @@ const HoneyShop = (() => {
                     ...item,
                     litres: Number(item.litres),
                     quantity: Number(item.quantity),
-                    price: priceForSize(item.litres)
-                }));
+                    price: priceOf(item)
+                }))
+                .filter(item => item.price > 0);
 
         } catch (error) {
             console.warn(
@@ -203,7 +216,8 @@ const HoneyShop = (() => {
                 name: product.name || "3W Ventures Honey",
                 litres,
                 size: product.size || `${litres} Litre`,
-                price: priceForSize(litres),
+                drink: product.drink || undefined,
+                price: priceOf({ ...product, litres }),
                 quantity
             });
         }
@@ -211,7 +225,7 @@ const HoneyShop = (() => {
         saveCart(cart);
 
         showToast(
-            `${product.size || `${litres} Litre`} added to your cart.`
+            `${product.drink ? `${product.drink} ` : ""}${product.size || `${litres} Litre`} added to your cart.`
         );
 
         return true;
@@ -322,14 +336,14 @@ const HoneyShop = (() => {
         if (!cart.length) {
             container.innerHTML = `
                 <div class="empty-cart-message">
-                    <h3>Your cart is waiting for some honey.</h3>
+                    <h3>Your cart is empty.</h3>
 
                     <p>
-                        Choose your preferred honey size to get started.
+                        Choose some honey or a drink to get started.
                     </p>
 
                     <a class="button" href="shop.html">
-                        Shop Honey
+                        Go to Shop
                     </a>
                 </div>
             `;
@@ -640,7 +654,8 @@ const HoneyShop = (() => {
 
             size,
             litres,
-            quantity
+            quantity,
+            drink: button.dataset.drink
         };
     }
 
@@ -651,7 +666,7 @@ const HoneyShop = (() => {
 
         if (!cart.length) {
             showToast(
-                "Your cart is empty. Please add honey first."
+                "Your cart is empty. Please add something first."
             );
 
             return;
