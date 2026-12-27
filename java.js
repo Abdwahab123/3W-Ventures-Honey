@@ -15,9 +15,9 @@ const HoneyShop = (() => {
     /* DRINK PRICES. If one changes, change it in shop.html and in the
        verify-payment function too. */
     const DRINKS = {
-        "Zobo": { "350 ml": 350, "500 ml": 500, "1 Litre": 1000, "5 Litres": 5000 },
-        "Tigernut": { "350 ml": 1000, "500 ml": 1200, "1 Litre": 2500 },
-        "Kunu": { "350 ml": 1000, "500 ml": 1200, "1 Litre": 2500 }
+        "Zobo": { "300 ml": 350, "500 ml": 500, "1 Litre": 1000, "5 Litres": 5000 },
+        "Tigernut": { "300 ml": 1000, "500 ml": 1200, "1 Litre": 2500 },
+        "Kunu": { "300 ml": 1000, "500 ml": 1200, "1 Litre": 2500 }
     };
 
     /* HONEY SIZES */
