@@ -119,7 +119,9 @@
 
             const details = user.user_metadata || {};
             const address = (details.addresses || [])[0];
-            if (address) checkout.dataset.address = `${address.street}, ${address.area}`;
+            const box = document.getElementById("delivery-address");
+            if (address && box && !box.value) box.value = `${address.street}, ${address.area}`;
+
 
             const values = {
                 "full-name": details.full_name,

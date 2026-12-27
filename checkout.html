@@ -64,7 +64,7 @@
         <section class="page-hero checkout-hero">
             <p class="eyebrow">JUST A FEW MORE STEPS</p>
             <h1>Complete Your Order</h1>
-            <p>Enter your contact details, review your honey order, and continue to secure payment.</p>
+            <p>Enter your contact details, review your order, and continue to secure payment.</p>
         </section>
 
         <section class="checkout-section">
@@ -89,12 +89,23 @@
                             <label for="phone">Phone number *</label>
                             <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 08012345678" required>
                         </div>
+
+                        <div class="form-group">
+                            <label for="delivery-address">Delivery address *</label>
+                            <textarea id="delivery-address" name="delivery_address" autocomplete="street-address" rows="3" maxlength="300" placeholder="House number, street, area and nearest bus stop" required></textarea>
+                            <p>We'll confirm your delivery fee on WhatsApp.</p>
+                        </div>
+
+                        <label class="pickup-choice">
+                            <input type="checkbox" id="pickup">
+                            I'll pick it up
+                        </label>
                     </section>
 
                     <section class="checkout-step">
                         <p class="eyebrow">STEP 02</p>
                         <h2>Payment</h2>
-                        <p>Pay for your selected honey through Paystack. Your honey subtotal is shown in the order summary.</p>
+                        <p>Pay for your order through Paystack. Your subtotal is shown in the order summary.</p>
 
                         <div class="payment-method">
                             <label for="payment-paystack">
@@ -106,7 +117,7 @@
 
                         <div class="payment-notice">
                             <h3>Delivery or pickup</h3>
-                            <p>Delivery fees are not included in the honey subtotal. After your payment is confirmed, contact us on WhatsApp so we can agree on delivery or pickup arrangements and any applicable delivery fee.</p>
+                            <p>Delivery fees are not included in the subtotal. After your payment is confirmed, contact us on WhatsApp so we can agree on delivery or pickup arrangements and any applicable delivery fee.</p>
                             <a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Ask us about delivery on WhatsApp</a>
                         </div>
 
@@ -121,15 +132,15 @@
             <aside class="checkout-order-summary" aria-labelledby="checkout-summary-title">
                 <h2 id="checkout-summary-title">Your Order</h2>
                 <div id="checkout-cart-items" data-checkout-items aria-live="polite">
-                    <p>Your selected honey products will appear here.</p>
+                    <p>Your selected products will appear here.</p>
                 </div>
 
                 <div class="summary-row">
-                    <span>Honey subtotal</span>
+                    <span>Subtotal</span>
                     <strong id="checkout-subtotal" data-checkout-subtotal>₦0</strong>
                 </div>
                 <div class="summary-row total-row">
-                    <strong>Amount for honey</strong>
+                    <strong>Amount to pay</strong>
                     <strong id="checkout-total" data-checkout-total>₦0</strong>
                 </div>
                 <p class="checkout-summary-note">Delivery or pickup arrangements are made separately after payment. Any delivery fee will be discussed with you before delivery is arranged.</p>
@@ -139,7 +150,7 @@
 
         <section class="checkout-support">
             <h2>Need Help With Your Order?</h2>
-            <p>Contact us if you have questions about your honey order or delivery arrangements.</p>
+            <p>Contact us if you have questions about your order or delivery arrangements.</p>
             <p>Phone: <a href="tel:+2348055181850">08055181850</a></p>
             <p>Email: <a href="mailto:ajoselateephat0@gmail.com">ajoselateephat0@gmail.com</a></p>
             <p><a href="https://wa.me/2348055181850" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></p>
@@ -151,12 +162,12 @@
         <div class="hv-footer-grid">
             <div>
                 <a class="hv-logo" href="home.html">3W Ventures <span>Honey</span></a>
-                <p>Nature's Liquid Gold. Honey in sizes from ⅛ litre to 25 litres, delivered within Lagos State.</p>
+                <p>Nature's Liquid Gold. Honey and fresh drinks, delivered within Lagos State.</p>
             </div>
             <div>
                 <h2>Explore</h2>
                 <a href="home.html">Home</a>
-                <a href="shop.html">Shop Honey</a>
+                <a href="shop.html">Shop</a>
                 <a href="about.html">Our Story</a>
                 <a href="home.html#our-process">Our Process</a>
             </div>
@@ -236,7 +247,7 @@
                 formData.append("Payment status", details.paymentStatus);
                 formData.append("Order subtotal (NGN)", subtotal.toFixed(2));
                 formData.append("Order items", details.itemSummary);
-                formData.append("Delivery address (saved on account)", form.dataset.address || "Not saved");
+                formData.append("Delivery address", form.dataset.address);
                 formData.append("_subject", "3W Ventures Honey checkout — " + details.orderReference);
 
                 const result = await fetch(FORM_ENDPOINT, {
@@ -248,9 +259,18 @@
                 if (!result.ok) throw new Error("Formspree could not accept the order details.");
             }
 
+            const addressBox = document.getElementById("delivery-address");
+            const pickupBox = document.getElementById("pickup");
+            pickupBox.addEventListener("change", () => {
+                addressBox.disabled = pickupBox.checked;
+                addressBox.required = !pickupBox.checked;
+            });
+
             form.addEventListener("submit", function (event) {
                 event.preventDefault();
+                addressBox.value = addressBox.value.trim();
                 if (!form.reportValidity()) return;
+                form.dataset.address = pickupBox.checked ? "Pickup" : addressBox.value;
 
                 if (!items.length || subtotal <= 0) {
                     alert("Your cart is empty. Please add something to your cart before checkout.");
